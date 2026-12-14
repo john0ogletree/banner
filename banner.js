@@ -196,8 +196,8 @@
     var banner = document.createElement('div');
     banner.className = 'jao-banner';
     banner.setAttribute('role', 'note');
-    var notice = 'Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org';
-    var past = 'Android became a locked-down platform on 1 January 2027 — keepandroidopen.org';
+    var notice = 'Android will become a locked-down platform on 1 January 2027';
+    var past = 'Android became a locked-down platform on 1 January 2027';
     function anchor(extra) {
       return '<a class="jao-banner-text" href="https://keepandroidopen.org" target="_blank" rel="noopener" ' +
         'data-past="' + past + '"' + extra + '>' + notice + '</a>';
