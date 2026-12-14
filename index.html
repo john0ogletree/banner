@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas countdown — banner.jao.life</title>
+<meta name="description" content="The banner for jao.life, with a countdown to Christmas.">
+<meta name="theme-color" content="#0b0d0c">
+<style>
+  :root { color-scheme: dark; }
+
+  * { box-sizing: border-box; }
+
+  html, body { margin: 0; }
+
+  body {
+    min-height: 100vh;
+    min-height: 100svh;
+    padding: clamp(26px, 9vh, 80px) 16px 9rem;
+    background:
+      radial-gradient(900px 460px at 50% -12%, rgba(63, 159, 106, 0.18), transparent 66%),
+      radial-gradient(760px 420px at 108% -4%, rgba(200, 16, 46, 0.14), transparent 62%),
+      #0b0d0c;
+    color: #f4f6f4;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    width: min(680px, 100%);
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .kicker {
+    margin: 0 0 14px;
+    color: #3f9f6a;
+    font-size: clamp(0.66rem, 2.4vw, 0.78rem);
+    font-weight: 700;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: clamp(2rem, 9vw, 3.6rem);
+    font-weight: 650;
+    letter-spacing: -0.03em;
+    line-height: 1.05;
+  }
+
+  .lead {
+    margin: 16px auto 0;
+    max-width: 34rem;
+    color: #9aa69e;
+    font-size: clamp(0.9rem, 2.6vw, 1.06rem);
+    line-height: 1.6;
+  }
+
+  .lead a {
+    color: #f4f6f4;
+    text-underline-offset: 0.2em;
+    text-decoration-color: #c8102e;
+  }
+
+  .count {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: clamp(6px, 2vw, 14px);
+    margin: clamp(26px, 6vh, 46px) 0 0;
+  }
+
+  .unit {
+    padding: clamp(12px, 3vw, 20px) 6px;
+    background: #141917;
+    border: 1px solid #28302c;
+    border-radius: clamp(10px, 1.6vw, 16px);
+  }
+
+  .unit b {
+    display: block;
+    font-size: clamp(1.15rem, 8.4vw, 3rem);
+    font-weight: 650;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.05;
+  }
+
+  .unit span {
+    display: block;
+    margin-top: 7px;
+    color: #9aa69e;
+    font-size: clamp(0.55rem, 1.9vw, 0.7rem);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .merry {
+    display: none;
+    margin: clamp(26px, 6vh, 46px) 0 0;
+    color: #ffd166;
+    font-size: clamp(1.6rem, 7vw, 2.6rem);
+    font-weight: 650;
+  }
+
+  .note {
+    margin: clamp(26px, 6vh, 40px) auto 0;
+    max-width: 30rem;
+    color: #75837a;
+    font-size: clamp(0.78rem, 2.3vw, 0.92rem);
+    line-height: 1.6;
+  }
+
+  .dock {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10;
+  }
+
+  @media (max-width: 360px) {
+    .unit span { letter-spacing: 0.08em; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <p class="kicker">banner.jao.life</p>
+  <h1>Christmas countdown</h1>
+  <p class="lead">The banner at the bottom of <a href="https://jao.life/">jao.life</a> is made here. It counts down too.</p>
+
+  <div class="count" id="count" aria-label="Time until Christmas">
+    <div class="unit"><b id="days">--</b><span>Days</span></div>
+    <div class="unit"><b id="hours">--</b><span>Hours</span></div>
+    <div class="unit"><b id="minutes">--</b><span>Minutes</span></div>
+    <div class="unit"><b id="seconds">--</b><span>Seconds</span></div>
+  </div>
+  <p class="merry" id="merry">Merry Christmas.</p>
+
+  <p class="note">One small script, served from this repo. jao.life gives it a slot at the bottom edge, so the banner can change without a page change.</p>
+</main>
+
+<div class="dock"><div data-banner></div></div>
+
+<script src="banner.js?v=1"></script>
+<script>
+  (function () {
+    var days = document.getElementById('days');
+    var hours = document.getElementById('hours');
+    var minutes = document.getElementById('minutes');
+    var seconds = document.getElementById('seconds');
+    var count = document.getElementById('count');
+    var merry = document.getElementById('merry');
+
+    function pad(value) {
+      return value < 10 ? '0' + value : String(value);
+    }
+
+    function target() {
+      var now = new Date();
+      if (now.getMonth() === 11 && now.getDate() === 25) return null;
+      var year = now.getFullYear();
+      var day = new Date(year, 11, 25);
+      if (now >= day) day = new Date(year + 1, 11, 25);
+      return day;
+    }
+
+    function tick() {
+      var now = new Date();
+      var day = target();
+
+      if (!day) {
+        count.hidden = true;
+        merry.style.display = 'block';
+        return;
+      }
+
+      count.hidden = false;
+      merry.style.display = 'none';
+
+      var left = Math.max(0, Math.floor((day - now) / 1000));
+      days.textContent = pad(Math.floor(left / 86400));
+      hours.textContent = pad(Math.floor((left % 86400) / 3600));
+      minutes.textContent = pad(Math.floor((left % 3600) / 60));
+      seconds.textContent = pad(left % 60);
+    }
+
+    tick();
+    setInterval(tick, 1000);
+  })();
+</script>
+</body>
+</html>
