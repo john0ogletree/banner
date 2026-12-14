@@ -1,7 +1,7 @@
 // The jao.life banner, in the EAS style: one notice line, a close button,
 // and a warmer shade as the date in the words comes. It lives here so the
-// page can stay small. A page keeps a <div data-banner></div> at its bottom
-// edge and loads this file.
+// page can stay small. A page needs only a script tag; the strip adds
+// itself to the bottom.
 (function () {
   'use strict';
 
@@ -132,12 +132,22 @@
   `;
 
   function boot() {
-    var slot = document.querySelector('[data-banner]');
-    if (!slot) return;
-
     try {
       if (localStorage.getItem(KEY) === '1') return;
     } catch (err) {}
+
+    if (document.querySelector('.jao-banner')) return;
+
+    var host = document.querySelector('[data-banner]') || document.querySelector('.dock');
+    if (!host) {
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot);
+        return;
+      }
+      host = document.createElement('div');
+      host.style.cssText = 'position:fixed;left:0;right:0;bottom:0;z-index:30;';
+      document.body.appendChild(host);
+    }
 
     if (!document.getElementById('jao-banner-style')) {
       var style = document.createElement('style');
@@ -177,8 +187,7 @@
       window.dispatchEvent(new Event('resize'));
     });
 
-    while (slot.firstChild) slot.removeChild(slot.firstChild);
-    slot.appendChild(banner);
+    host.appendChild(banner);
 
     // The page measures its dock after parsing. The banner arrives after
     // that, so ask it to measure again.
