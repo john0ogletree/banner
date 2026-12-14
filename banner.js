@@ -1,7 +1,7 @@
-// The jao.life banner. It lives here so the page can stay small.
-// A page keeps a <div data-banner></div> at its bottom edge and loads this
-// file. The strip holds the Android deadline notice and, in December, a
-// countdown to Christmas.
+// The jao.life banner, in the EAS style: one notice line, a close button,
+// and a warmer shade as the date in the words comes. It lives here so the
+// page can stay small. A page keeps a <div data-banner></div> at its bottom
+// edge and loads this file.
 (function () {
   'use strict';
 
@@ -40,28 +40,13 @@
       border-top-color: #ff5a6a;
     }
 
-    .jao-banner-count {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0.42rem clamp(12px, 3vw, 24px) 0;
-      color: #ffffff;
-      font-size: clamp(0.68rem, 1vw, 0.82rem);
-      font-weight: 600;
-      letter-spacing: 0.02em;
-      line-height: 1.35;
-    }
-
     .jao-banner-row {
       display: flex;
       align-items: center;
       gap: 0.7rem;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0.5rem clamp(12px, 3vw, 24px) 0.55rem;
-    }
-
-    .jao-banner.has-count .jao-banner-row {
-      padding-top: 0.2rem;
+      padding: 0.55rem clamp(12px, 3vw, 24px);
     }
 
     .jao-banner-text {
@@ -117,38 +102,25 @@
 
     /* A short screen, like a phone on its side, gets a tighter bar */
     @media (max-height: 480px) {
-      .jao-banner-count { padding-top: 0.3rem; }
-      .jao-banner-row {
-        padding-top: 0.3rem;
-        padding-bottom: 0.4rem;
-      }
-      .jao-banner.has-count .jao-banner-row { padding-top: 0.15rem; }
+      .jao-banner-row { padding: 0.4rem clamp(12px, 3vw, 24px); }
       .jao-banner-text { font-size: 0.7rem; }
     }
 
     /* A screen this short gets the smallest bar that stays readable */
     @media (max-height: 360px) {
-      .jao-banner-count { padding-top: 0.2rem; font-size: 0.65rem; }
       .jao-banner-row {
         gap: 0.45rem;
-        padding-top: 0.25rem;
-        padding-bottom: 0.3rem;
+        padding: 0.3rem clamp(10px, 3vw, 24px);
       }
-      .jao-banner.has-count .jao-banner-row { padding-top: 0.12rem; }
       .jao-banner-text { font-size: 0.65rem; }
       .jao-banner-close { width: 1.5rem; height: 1.5rem; font-size: 0.85rem; }
     }
 
     /* Smartwatch & Ultra-Small Viewports (< 240px) */
     @media (max-width: 240px) {
-      .jao-banner-count {
-        padding: 0.25rem 8px 0;
-        font-size: 0.6rem;
-        line-height: 1.25;
-      }
       .jao-banner-row {
         gap: 6px;
-        padding: 0.25rem 8px 0.3rem;
+        padding: 0.3rem 8px;
       }
       .jao-banner-text {
         font-size: 0.6rem;
@@ -158,29 +130,6 @@
       .jao-banner-close { width: 1.4rem; height: 1.4rem; font-size: 0.75rem; }
     }
   `;
-
-  function christmasText(now) {
-    // December only, and only up to the day itself. Outside the season the
-    // strip is just the deadline notice.
-    if (now.getMonth() !== 11) return '';
-    if (now.getDate() > 25) return '';
-    if (now.getDate() === 25) return 'Merry Christmas';
-
-    var target = new Date(now.getFullYear(), 11, 25);
-    var minutes = Math.ceil((target - now) / 60000);
-    if (minutes <= 0) return 'Merry Christmas';
-
-    var days = Math.floor(minutes / 1440);
-    var hours = Math.floor((minutes % 1440) / 60);
-    var mins = minutes % 60;
-    var parts = [];
-
-    if (days) parts.push(days + (days === 1 ? ' day' : ' days'));
-    if (hours) parts.push(hours + (hours === 1 ? ' hour' : ' hours'));
-    if (mins) parts.push(mins + (mins === 1 ? ' minute' : ' minutes'));
-
-    return 'Christmas is in ' + (parts.join(', ') || 'less than a minute');
-  }
 
   function boot() {
     var slot = document.querySelector('[data-banner]');
@@ -201,7 +150,6 @@
     banner.className = 'jao-banner';
     banner.setAttribute('role', 'note');
     banner.innerHTML =
-      '<div class="jao-banner-count" hidden></div>' +
       '<div class="jao-banner-row">' +
         '<a class="jao-banner-text" href="https://keepandroidopen.org" target="_blank" rel="noopener" ' +
           'data-past="Android became a locked-down platform on 1 January 2027 — keepandroidopen.org">' +
@@ -210,18 +158,7 @@
         '<button type="button" class="jao-banner-close" aria-label="Hide this note">&times;</button>' +
       '</div>';
 
-    var count = banner.querySelector('.jao-banner-count');
     var link = banner.querySelector('.jao-banner-text');
-
-    function tick() {
-      var text = christmasText(new Date());
-      count.textContent = text;
-      count.hidden = !text;
-      banner.classList.toggle('has-count', !!text);
-    }
-
-    tick();
-    setInterval(tick, 30000);
 
     var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(link.textContent);
     var month = match ? MONTHS.indexOf(match[2]) : -1;
