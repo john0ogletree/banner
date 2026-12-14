@@ -49,14 +49,37 @@
       padding: 0.55rem clamp(12px, 3vw, 24px);
     }
 
-    .jao-banner-text {
+    .jao-banner-view {
       flex: 1 1 auto;
       min-width: 0;
+      overflow: hidden;
+    }
+
+    .jao-banner-track {
+      display: flex;
+      width: max-content;
+      animation: jao-roll 16s linear infinite;
+    }
+
+    .jao-banner:hover .jao-banner-track,
+    .jao-banner:focus-within .jao-banner-track {
+      animation-play-state: paused;
+    }
+
+    @keyframes jao-roll {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    .jao-banner-text {
+      flex: 0 0 auto;
       color: #ffffff;
       font-size: clamp(0.72rem, 1.05vw, 0.9rem);
       font-weight: 700;
       letter-spacing: 0.02em;
       line-height: 1.35;
+      white-space: nowrap;
+      margin-right: 2.5rem;
       text-decoration: underline;
       text-underline-offset: 0.22em;
       text-decoration-color: #c8102e;
@@ -129,6 +152,16 @@
       }
       .jao-banner-close { width: 1.4rem; height: 1.4rem; font-size: 0.75rem; }
     }
+
+    /* A visitor who asked for less motion gets the words as a still block */
+    @media (prefers-reduced-motion: reduce) {
+      .jao-banner-track {
+        width: auto;
+        animation: none;
+      }
+      .jao-banner-text { white-space: normal; }
+      .jao-banner-text[aria-hidden="true"] { display: none; }
+    }
   `;
 
   function boot() {
@@ -159,16 +192,26 @@
     var banner = document.createElement('div');
     banner.className = 'jao-banner';
     banner.setAttribute('role', 'note');
+    var notice = 'Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org';
+    var past = 'Android became a locked-down platform on 1 January 2027 — keepandroidopen.org';
+    function anchor(extra) {
+      return '<a class="jao-banner-text" href="https://keepandroidopen.org" target="_blank" rel="noopener" ' +
+        'data-past="' + past + '"' + extra + '>' + notice + '</a>';
+    }
+
     banner.innerHTML =
       '<div class="jao-banner-row">' +
-        '<a class="jao-banner-text" href="https://keepandroidopen.org" target="_blank" rel="noopener" ' +
-          'data-past="Android became a locked-down platform on 1 January 2027 — keepandroidopen.org">' +
-          'Android will become a locked-down platform on 1 January 2027 — keepandroidopen.org' +
-        '</a>' +
+        '<div class="jao-banner-view">' +
+          '<div class="jao-banner-track">' +
+            anchor('') +
+            anchor(' aria-hidden="true" tabindex="-1"') +
+          '</div>' +
+        '</div>' +
         '<button type="button" class="jao-banner-close" aria-label="Hide this note">&times;</button>' +
       '</div>';
 
-    var link = banner.querySelector('.jao-banner-text');
+    var links = banner.querySelectorAll('.jao-banner-text');
+    var link = links[0];
 
     var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(link.textContent);
     var month = match ? MONTHS.indexOf(match[2]) : -1;
@@ -179,7 +222,11 @@
     }
     banner.setAttribute('data-urgency',
       left <= 0 ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far');
-    if (left <= 0) link.textContent = link.getAttribute('data-past');
+    if (left <= 0) {
+      for (var i = 0; i < links.length; i++) {
+        links[i].textContent = links[i].getAttribute('data-past');
+      }
+    }
 
     banner.querySelector('.jao-banner-close').addEventListener('click', function () {
       banner.remove();
