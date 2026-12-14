@@ -10,7 +10,7 @@ The EAS strip from the bottom of [jao.life](https://jao.life). It holds the Andr
 Add one script tag. It does not block the page.
 
 ```html
-<script src="https://banner.jao.life/banner.js?v=4" async></script>
+<script src="https://banner.jao.life/banner.js?v=5" async></script>
 ```
 
 The strip goes into the page's `.dock` when there is one, so it sits under the tip card. Without a dock it gets a fixed holder at the bottom. The × hides the strip and remembers the choice in `localStorage` under `jao-eas-hidden`.

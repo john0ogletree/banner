@@ -159,7 +159,11 @@
         width: auto;
         animation: none;
       }
-      .jao-banner-text { white-space: normal; }
+      .jao-banner-text {
+        flex: 1 1 auto;
+        min-width: 0;
+        white-space: normal;
+      }
       .jao-banner-text[aria-hidden="true"] { display: none; }
     }
   `;
