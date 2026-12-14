@@ -13,4 +13,4 @@ Add one script tag. It does not block the page.
 <script src="https://banner.jao.life/banner.js?v=6" async></script>
 ```
 
-The strip goes into the page's `.dock` when there is one, so it sits under the tip card. Without a dock it gets a fixed holder at the bottom. The × hides the strip and remembers the choice in `localStorage` under `jao-eas-hidden`.
+The strip goes into the page's `.dock` when there is one, so it sits under the tip card. Without a dock it gets a fixed holder at the bottom. The × hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
