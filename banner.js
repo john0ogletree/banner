@@ -51,7 +51,7 @@
     var past = 'Android became a locked-down platform on 1 January 2027';
     function anchor(extra, hidden) {
       var cls = TEXT_CLASS + (hidden ? ' motion-reduce-hide' : '');
-      return '<a class="' + cls + '" href="https://keepandroidopen.org" target="_blank" rel="noopener" ' +
+      return '<a class="' + cls + '" href="https://keepandroidopen.org" target="_blank" rel="noopener noreferrer" ' +
         'data-past="' + past + '"' + extra + '>' + notice + '</a>';
     }
 

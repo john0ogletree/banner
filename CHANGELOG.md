@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-15
 
+### 09:19 UTC
+
+- Use noreferrer on the notice link.
+
 ### 05:26 UTC
 
 - Use utility classes in the banner script.
