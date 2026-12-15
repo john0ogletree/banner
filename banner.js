@@ -1,6 +1,6 @@
 // The jao.life banner, in the EAS style: one notice line, a close button,
 // and a warmer shade as the date in the words comes. Its styles live in the
-// shared stylesheet at css.jao.life/global.css. A page loads that stylesheet
+// shared stylesheet at css.jao.life/kernel.css. A page loads that stylesheet
 // and this script; the strip adds itself to the bottom.
 (function () {
   'use strict';

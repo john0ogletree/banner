@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-15
 
+### 18:38 UTC
+
+- Update the embed example and the banner script comment to use `kernel.css`.
+
 ### 09:19 UTC
 
 - Use noreferrer on the notice link.

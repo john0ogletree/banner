@@ -10,7 +10,7 @@ The EAS strip from the bottom of [jao.life](https://jao.life). It holds the Andr
 Add the shared stylesheet link and one script tag. The script does not block the page.
 
 ```html
-<link rel="stylesheet" href="https://css.jao.life/global.css">
+<link rel="stylesheet" href="https://css.jao.life/kernel.css">
 <script src="https://banner.jao.life/banner.js" async></script>
 ```
 
