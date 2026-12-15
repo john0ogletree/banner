@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-15
 
+### 19:06 UTC
+
+- Add a workflow that moves this repo's submodule pointer in the root repo as soon as `main` changes.
+
 ### 18:38 UTC
 
 - Update the embed example and the banner script comment to use `kernel.css`.
