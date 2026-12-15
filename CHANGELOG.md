@@ -1,16 +1,27 @@
 # Changelog
 
-Notable changes to banner.jao.life. Dates are newest first.
+Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-15
 
+### 05:26 UTC
+
 - Use utility classes in the banner script.
+
+### 04:34–04:41 UTC
+
 - Move banner styles to the shared stylesheet at css.jao.life.
 - Remove version parameters from the embed example.
 
 ## 2026-12-14
 
+### 20:08–20:24 UTC
+
+- Roll the notice across the strip.
+- Add the reduced-motion view and remove the URL from the notice text.
+- Show the strip again on each visit.
+
+### 19:04–19:57 UTC
+
 - Start the repository with a banner and Christmas countdown, then return to the EAS notice style and keep only the strip.
 - Add the strip with one script tag.
-- Add the rolling notice, its reduced-motion view and cleaner wording.
-- Show the strip again on each visit.
