@@ -2,6 +2,12 @@
 
 Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
+## 2026-12-17
+
+### 18:10 UTC
+
+- Remove the workflow that moved this repo's pointer in the root repo.
+
 ## 2026-12-15
 
 ### 19:06 UTC
