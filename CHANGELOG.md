@@ -2,6 +2,13 @@
 
 Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
+## 2026-12-18
+
+### 01:40 UTC
+
+- Add a favicon and app icons, so the page shows its icon and can open full screen from a phone home screen.
+- Add a web manifest and link the icons from the GitHub Pages page.
+
 ## 2026-12-17
 
 ### 18:10 UTC
