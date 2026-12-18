@@ -4,6 +4,11 @@ Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-18
 
+### 08:16 UTC
+
+- Use the new John Ogletree branded favicon, ICO fallback and app icons.
+- Mark the 192 px app icon as maskable too.
+
 ### 01:55 UTC
 
 - Add a small ICO favicon fallback for old browsers, bookmarks and crawlers.
