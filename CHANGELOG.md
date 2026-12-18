@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-18
 
+### 01:55 UTC
+
+- Add a small ICO favicon fallback for old browsers, bookmarks and crawlers.
+
 ### 01:40 UTC
 
 - Add a favicon and app icons, so the page shows its icon and can open full screen from a phone home screen.
