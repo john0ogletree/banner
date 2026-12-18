@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are UTC, newest first.
 
 ## 2026-12-18
 
+### 16:49 UTC
+
+- Switch the SVG tab icon to a dark tile with white art in dark mode.
+
 ### 08:16 UTC
 
 - Use the new John Ogletree branded favicon, ICO fallback and app icons.

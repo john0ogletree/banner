@@ -18,4 +18,4 @@ Add the shared stylesheet link and one script tag. The script does not block the
 
 The strip gets its styles from single-purpose classes in the shared stylesheet. The strip goes into the page's `.dock` when there is one, so it sits under the tip card. Without a dock it gets a fixed holder at the bottom. The × hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
-The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `banner/`.
+The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `banner/`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
