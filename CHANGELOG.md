@@ -2,6 +2,12 @@
 
 Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-19
+
+### 23:48 ET
+
+- Use the colon responsive class names from `css.jao.life/kernel.css` in `banner.js`, such as `max-h-480:py-strip`, `max-w-240:gap-strip`, `motion-reduce:text` and `motion-reduce:hide`. The strip looks the same.
+
 ## 2026-12-18
 
 ### 11:49 ET

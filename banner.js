@@ -13,11 +13,11 @@
                 'July', 'August', 'September', 'October', 'November', 'December'];
   var HOST_CLASS = 'jao-banner-host fixed inset-x-0 bottom-0 z-30';
   var BANNER_CLASS = 'jao-banner w-full bg-black border-t-red shadow-strip pointer-events-auto';
-  var ROW_CLASS = 'jao-banner-row flex items-center gap-strip max-w-strip mx-auto py-strip px-strip maxh480-py-strip maxh360-gap-strip maxh360-py-strip maxh360-px-strip maxw240-gap-strip maxw240-py-strip maxw240-px-strip';
+  var ROW_CLASS = 'jao-banner-row flex items-center gap-strip max-w-strip mx-auto py-strip px-strip max-h-480:py-strip max-h-360:gap-strip max-h-360:py-strip max-h-360:px-strip max-w-240:gap-strip max-w-240:py-strip max-w-240:px-strip';
   var VIEW_CLASS = 'jao-banner-view flex-1 min-w-0 overflow-hidden';
-  var TRACK_CLASS = 'jao-banner-track flex w-max animate-roll group-hover-pause motion-reduce-w-auto motion-reduce-animate-none';
-  var TEXT_CLASS = 'jao-banner-text flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip underline underline-offset-strip decoration-red focus-visible-outline-white-3 maxh480-text-strip maxh360-text-strip maxw240-text-strip maxw240-leading-strip maxw240-tracking-strip motion-reduce-text';
-  var CLOSE_CLASS = 'jao-banner-close flex-none inline-flex items-center justify-center w-close h-close p-close border-close rounded-pill bg-clear text-white font-inherit text-close leading-close cursor-pointer hover-bg-close focus-visible-outline-white-2 maxh360-w-close maxh360-h-close maxh360-text-close maxw240-w-close maxw240-h-close maxw240-text-close';
+  var TRACK_CLASS = 'jao-banner-track flex w-max animate-roll group-hover-pause motion-reduce:w-auto motion-reduce:animate-none';
+  var TEXT_CLASS = 'jao-banner-text flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip underline underline-offset-strip decoration-red focus-visible-outline-white-3 max-h-480:text-strip max-h-360:text-strip max-w-240:text-strip max-w-240:leading-strip max-w-240:tracking-strip motion-reduce:text';
+  var CLOSE_CLASS = 'jao-banner-close flex-none inline-flex items-center justify-center w-close h-close p-close border-close rounded-pill bg-clear text-white font-inherit text-close leading-close cursor-pointer hover-bg-close focus-visible-outline-white-2 max-h-360:w-close max-h-360:h-close max-h-360:text-close max-w-240:w-close max-w-240:h-close max-w-240:text-close';
   var URGENCY_CLASS = {
     far: '',
     month: 'bg-amber-deep border-t-amber',
@@ -50,7 +50,7 @@
     var notice = 'Android will become a locked-down platform on 1 January 2027';
     var past = 'Android became a locked-down platform on 1 January 2027';
     function anchor(extra, hidden) {
-      var cls = TEXT_CLASS + (hidden ? ' motion-reduce-hide' : '');
+      var cls = TEXT_CLASS + (hidden ? ' motion-reduce:hide' : '');
       return '<a class="' + cls + '" href="https://keepandroidopen.org" target="_blank" rel="noopener noreferrer" ' +
         'data-past="' + past + '"' + extra + '>' + notice + '</a>';
     }
