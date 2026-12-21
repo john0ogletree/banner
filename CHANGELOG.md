@@ -2,6 +2,13 @@
 
 Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-21
+
+### 14:45 ET
+
+- Add a Christmas countdown line above the notice from 1 December to 25 December, such as `Christmas is in 4 days, 5 hours, 14 minutes`, and `Merry Christmas` on 25 December. It updates every 30 seconds and hides outside December.
+- Add `.jao-banner-count` styles in `css.jao.life/kernel.css` and note the countdown in the README.
+
 ## 2026-12-19
 
 ### 23:48 ET

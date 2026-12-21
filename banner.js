@@ -1,7 +1,8 @@
 // The jao.life banner, in the EAS style: one notice line, a close button,
-// and a warmer shade as the date in the words comes. Its styles live in the
-// shared stylesheet at css.jao.life/kernel.css. A page loads that stylesheet
-// and this script; the strip adds itself to the bottom.
+// and a warmer shade as the date in the words comes. From 1 to 25 December a
+// countdown to Christmas sits above the notice. Its styles live in the shared
+// stylesheet at css.jao.life/kernel.css. A page loads that stylesheet and this
+// script; the strip adds itself to the bottom.
 (function () {
   'use strict';
 
@@ -25,6 +26,27 @@
     past: 'bg-crimson-deep border-t-red-pink'
   };
   var CLOSE_URGENCY_CLASS = 'border-close-soft hover-bg-close-soft';
+  var COUNT_CLASS = 'jao-banner-count';
+
+  // December only, up to Christmas Day. Outside the season the strip is just
+  // the deadline notice.
+  function christmasText(now) {
+    if (now.getMonth() !== 11 || now.getDate() > 25) return '';
+    if (now.getDate() === 25) return 'Merry Christmas';
+
+    var target = new Date(now.getFullYear(), 11, 25);
+    var minutes = Math.max(0, Math.floor((target - now) / 60000));
+    var days = Math.floor(minutes / 1440);
+    var hours = Math.floor((minutes % 1440) / 60);
+    var mins = minutes % 60;
+    var parts = [];
+
+    if (days) parts.push(days + (days === 1 ? ' day' : ' days'));
+    if (hours) parts.push(hours + (hours === 1 ? ' hour' : ' hours'));
+    if (mins) parts.push(mins + (mins === 1 ? ' minute' : ' minutes'));
+
+    return 'Christmas is in ' + (parts.join(', ') || 'less than a minute');
+  }
 
   function boot() {
     try {
@@ -56,6 +78,7 @@
     }
 
     banner.innerHTML =
+      '<div class="' + COUNT_CLASS + '" hidden></div>' +
       '<div class="' + ROW_CLASS + '">' +
         '<div class="' + VIEW_CLASS + '">' +
           '<div class="' + TRACK_CLASS + '">' +
@@ -87,7 +110,17 @@
       }
     }
 
+    var count = banner.querySelector('.jao-banner-count');
+    function tick() {
+      var text = christmasText(new Date());
+      count.textContent = text;
+      count.hidden = !text;
+    }
+    tick();
+    var timer = setInterval(tick, 30000);
+
     close.addEventListener('click', function () {
+      clearInterval(timer);
       banner.remove();
       try { localStorage.setItem(KEY, '1'); } catch (err) {}
       window.dispatchEvent(new Event('resize'));
