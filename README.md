@@ -5,6 +5,7 @@ The EAS strip from the bottom of [jao.life](https://jao.life). It holds the Andr
 - `banner.js` — the strip. It adds itself to the bottom of the page.
 - `manifest.webmanifest` — adds the page to a phone home screen and opens it full screen.
 - `_includes/head-custom.html` — links the tab icon, Apple touch icon and web manifest in the GitHub Pages page.
+- `404.html` — the shared not-found page.
 - `CNAME` — the custom domain.
 
 ## Embed
