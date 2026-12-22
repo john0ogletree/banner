@@ -2,6 +2,12 @@
 
 Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-22
+
+### 01:12 ET
+
+- Point the Updates link in `404.html` at `updates.jao.life`.
+
 ## 2026-12-21
 
 ### 14:45 ET
