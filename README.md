@@ -1,24 +1,43 @@
 # banner.jao.life
 
-The EAS strip from the bottom of [jao.life](https://jao.life). It holds the Android deadline notice, which rolls across the strip. From 1 December to 25 December it also shows a countdown to Christmas above the notice. This repo is only for that strip.
+The notice strip at the bottom of [jao.life](https://jao.life).
+
+## In plain words
+
+This is a small strip that rolls along the bottom of the page.
+It holds the Android deadline notice. From 1 December to 25 December, it also shows a countdown to Christmas above the notice.
+This repo is only for that strip.
+
+## Words used here
+
+- **Web manifest:** a small setup file. It gives the page a name, colours, and icons, and lets a visitor add the page to a phone home screen.
+- **Tab icon:** the small picture in a browser tab. **Apple touch icon:** the picture on an iPhone or iPad home screen. **Home-screen icons:** the pictures on a phone's main screen.
+- **Style sheet:** a file that tells the page how to look.
+- **Service worker:** a small helper that saves copies of a page in the browser for offline use.
+- **Class name:** a label in the page's text that tells the browser which style to use. For example, `.dock` is a class name.
+- **Fixed holder:** a box that stays at the bottom of the screen.
+
+## Files
 
 - `banner.js` — the strip. It adds itself to the bottom of the page.
-- `manifest.webmanifest` — adds the page to a phone home screen and opens it full screen.
-- `_includes/head-custom.html` — links the tab icon, Apple touch icon and web manifest in the GitHub Pages page.
+- `manifest.webmanifest` — the web manifest. It lets a visitor add the page to a phone home screen and open it full screen.
+- `_includes/head-custom.html` — links the tab icon, Apple touch icon, and web manifest in the GitHub Pages page.
 - `404.html` — the shared not-found page.
-- `CNAME` — the custom domain.
+- `CNAME` — the file that holds the site's web address for GitHub Pages.
 
-## Embed
+## How to add it to a page
 
-Add the shared stylesheet link and one script tag. The script does not block the page.
+Add the shared style sheet link and one script tag. The script does not hold up the page.
 
 ```html
 <link rel="stylesheet" href="https://css.jao.life/kernel.css">
 <script src="https://banner.jao.life/banner.js" async></script>
 ```
 
-The strip gets its styles from single-purpose classes in the shared stylesheet, with colon responsive classes such as `max-w-240:gap-strip` and `motion-reduce:text`. The strip goes into the page's `.dock` when there is one, so it sits under the tip card. Without a dock it gets a fixed holder at the bottom. The × hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
+The strip gets its look from the shared style sheet.
+It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
+The **×** hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
-The Christmas countdown is one line above the notice, in `.jao-banner-count`. It reads `Christmas is in 4 days, 5 hours, 14 minutes`, updates every 30 seconds, and says `Merry Christmas` on 25 December. It does not show outside 1 to 25 December.
+The Christmas line sits above the notice in `.jao-banner-count`. It reads `Christmas is in 4 days, 5 hours, 14 minutes`, updates every 30 seconds, and says `Merry Christmas` on 25 December. It does not show outside 1 to 25 December.
 
-The tab icon and app icons are in the `media` repo, served at `media.jao.life`, at `banner/`. The SVG tab icon follows the light or dark setting of the device; the app icons stay black on white.
+The tab icon and home-screen icons are in the `media` repo at `media.jao.life/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
