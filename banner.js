@@ -1,10 +1,9 @@
 // The jao.life banner, in the EAS style: one horizontal line, a close button,
 // and a warmer text color as the date in the words comes. The line rolls across the
-// strip. From 1 to 25 December a countdown to Christmas rolls at the start of
-// the same line. From 26 to 31 December the same spot counts down to New Year,
-// and on 1 January it says Happy New Year. Its styles live in the shared
-// stylesheet at css.jao.life/kernel.css. A page loads that stylesheet and this
-// script; the strip adds itself to the bottom.
+// strip. The holiday countdown rolls at the start of the same line: it always
+// counts down to the next holiday, or shows a greeting on the holiday itself.
+// Its styles live in the shared stylesheet at css.jao.life/kernel.css. A page
+// loads that stylesheet and this script; the strip adds itself to the bottom.
 (function () {
   'use strict';
 
@@ -45,20 +44,76 @@
     return label + (parts.join(', ') || 'less than a minute');
   }
 
-  // 1 to 25 December: countdown to Christmas, then Merry Christmas.
-  // 26 to 31 December: countdown to New Year. 1 January: Happy New Year.
-  // Outside that season the strip is just the deadline notice.
+  // The day of the month for the nth weekday in a month. Month is 0 to 11.
+  // Weekday is 0 for Sunday to 6 for Saturday.
+  function nthWeekday(year, month, weekday, n) {
+    var first = new Date(year, month, 1).getDay();
+    return 1 + ((weekday - first + 7) % 7) + (n - 1) * 7;
+  }
+
+  // The day of the last weekday in a month.
+  function lastWeekday(year, month, weekday) {
+    var last = new Date(year, month + 1, 0);
+    return last.getDate() - ((last.getDay() - weekday + 7) % 7);
+  }
+
+  // Easter Sunday in the western calendar, as a month (0 to 11) and day.
+  function easterDate(year) {
+    var a = year % 19, b = Math.floor(year / 100), c = year % 100;
+    var d = Math.floor(b / 4), e = b % 4;
+    var f = Math.floor((b + 8) / 25), g = Math.floor((b - f + 1) / 3);
+    var h = (19 * a + b - d - g + 15) % 30;
+    var i = Math.floor(c / 4), k = c % 4;
+    var l = (32 + 2 * e + 2 * i - h - k) % 7;
+    var m = Math.floor((a + 11 * h + 22 * l) / 451);
+    var dayOfYear = h + l - 7 * m + 114;
+    return { month: Math.floor(dayOfYear / 31) - 1, day: (dayOfYear % 31) + 1 };
+  }
+
+  // The holidays in date order for one year. Each has the name used in the
+  // countdown and the words shown on the day itself.
+  function holidays(year) {
+    var easter = easterDate(year);
+    var list = [
+      { month: 0, day: 1, name: 'New Year', greet: 'Happy New Year' },
+      { month: 0, day: nthWeekday(year, 0, 1, 3), name: 'Martin Luther King Jr. Day', greet: 'Happy Martin Luther King Jr. Day' },
+      { month: 1, day: 14, name: "Valentine's Day", greet: "Happy Valentine's Day" },
+      { month: 1, day: nthWeekday(year, 1, 1, 3), name: "Presidents' Day", greet: "Happy Presidents' Day" },
+      { month: 2, day: 17, name: "St. Patrick's Day", greet: "Happy St. Patrick's Day" },
+      { month: easter.month, day: easter.day, name: 'Easter', greet: 'Happy Easter' },
+      { month: 4, day: nthWeekday(year, 4, 0, 2), name: "Mother's Day", greet: "Happy Mother's Day" },
+      { month: 4, day: lastWeekday(year, 4, 1), name: 'Memorial Day', greet: 'Happy Memorial Day' },
+      { month: 5, day: 19, name: 'Juneteenth', greet: 'Happy Juneteenth' },
+      { month: 5, day: nthWeekday(year, 5, 0, 3), name: "Father's Day", greet: "Happy Father's Day" },
+      { month: 6, day: 4, name: 'Independence Day', greet: 'Happy Independence Day' },
+      { month: 8, day: nthWeekday(year, 8, 1, 1), name: 'Labor Day', greet: 'Happy Labor Day' },
+      { month: 9, day: 31, name: 'Halloween', greet: 'Happy Halloween' },
+      { month: 10, day: 11, name: 'Veterans Day', greet: 'Happy Veterans Day' },
+      { month: 10, day: nthWeekday(year, 10, 4, 4), name: 'Thanksgiving', greet: 'Happy Thanksgiving' },
+      { month: 11, day: 25, name: 'Christmas', greet: 'Merry Christmas' },
+      { month: 11, day: 31, name: "New Year's Eve", greet: "Happy New Year's Eve" }
+    ];
+    list.sort(function (a, b) { return a.month - b.month || a.day - b.day; });
+    return list;
+  }
+
+  // Always the next holiday: the greeting on the day, else a countdown.
   function seasonText(now) {
-    var month = now.getMonth();
-    var date = now.getDate();
-    if (month === 11 && date <= 25) {
-      if (date === 25) return 'Merry Christmas';
-      return countdownText(new Date(now.getFullYear(), 11, 25), now, 'Christmas is in ');
+    var year = now.getFullYear();
+    var y, i, h;
+    for (y = year; y <= year + 1; y++) {
+      var list = holidays(y);
+      for (i = 0; i < list.length; i++) {
+        h = list[i];
+        var when = new Date(y, h.month, h.day);
+        if (when.getFullYear() === now.getFullYear() && when.getMonth() === now.getMonth() && when.getDate() === now.getDate()) {
+          return h.greet;
+        }
+        if (when > now) {
+          return countdownText(when, now, h.name + ' is in ');
+        }
+      }
     }
-    if (month === 11 && date >= 26) {
-      return countdownText(new Date(now.getFullYear() + 1, 0, 1), now, 'New Year is in ');
-    }
-    if (month === 0 && date === 1) return 'Happy New Year';
     return '';
   }
 

@@ -5,7 +5,7 @@ The notice strip at the bottom of [jao.life](https://jao.life).
 ## In plain words
 
 This is a small strip that rolls along the bottom of the page.
-It holds the Android deadline notice. From 1 December to 1 January, it also shows a holiday countdown: Christmas up to 25 December, then New Year.
+It holds the Android deadline notice. It also shows a countdown to the next holiday, or a greeting on the holiday itself.
 Both sit on one horizontal line: the countdown first, then the notice.
 This repo is only for that strip.
 
@@ -40,10 +40,11 @@ It goes into the page's `.dock` when the page has one, so it sits under the tip 
 The **×** hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
 The holiday countdown sits on the same line in front of the notice in `.jao-banner-count`, inside the rolling track. It updates every 30 seconds.
+It always counts down to the next holiday, such as `Christmas is in 4 days, 5 hours, 14 minutes`. On the holiday itself it shows a greeting, such as `Merry Christmas`, `Happy New Year`, or `Happy Thanksgiving`. When the day starts, the next holiday becomes the target.
 
-- From 1 to 24 December it reads `Christmas is in 4 days, 5 hours, 14 minutes`. On 25 December it says `Merry Christmas`.
-- From 26 to 31 December it counts down to New Year, like `New Year is in 2 days, 5 hours, 14 minutes`. On 1 January it says `Happy New Year`.
-- Outside 1 December to 1 January it does not show.
+- The holidays are New Year's Day, Martin Luther King Jr. Day, Valentine's Day, Presidents' Day, St. Patrick's Day, Easter, Mother's Day, Memorial Day, Juneteenth, Father's Day, Independence Day, Labor Day, Halloween, Veterans Day, Thanksgiving, Christmas, and New Year's Eve.
+- Fixed dates use the date given. Martin Luther King Jr. Day is the third Monday in January. Presidents' Day is the third Monday in February. Easter is the western Easter Sunday. Mother's Day is the second Sunday in May. Memorial Day is the last Monday in May. Father's Day is the third Sunday in June. Labor Day is the first Monday in September. Thanksgiving is the fourth Thursday in November.
+- New Year's Day is `Happy New Year` on 1 January and New Year's Eve is `Happy New Year's Eve` on 31 December.
 
 With reduced motion the second copy of the line hides, and the words wrap to fit the width.
 

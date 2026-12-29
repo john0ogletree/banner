@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-29
 
+### 01:05 ET
+
+- Count down to every holiday all year, not only Christmas and New Year. The banner always shows the next holiday: New Year's Day, Martin Luther King Jr. Day, Valentine's Day, Presidents' Day, St. Patrick's Day, Easter, Mother's Day, Memorial Day, Juneteenth, Father's Day, Independence Day, Labor Day, Halloween, Veterans Day, Thanksgiving, Christmas, and New Year's Eve. On the holiday itself it shows a greeting. Update the README.
+
 ### 00:57 ET
 
 - Keep the strip dark in every urgency state and give the countdown and notice text the warmer colors instead: amber in the last 30 days, light red in the last week, and pink-red on the day and after it. Update the README.
