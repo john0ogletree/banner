@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-29
 
+### 18:00 ET
+
+- Stop using `.jao-banner*` class names. The banner now uses utility classes only and `data-banner-root`, `data-banner-link`, `data-banner-close`, `data-banner-count` and `data-banner` attribute hooks. The urgency text colours, countdown styling and hover pause come from utilities too.
+
 ### 01:08 ET
 
 - Name both holidays when two share a day, like Juneteenth and Father's Day. The countdown reads `Juneteenth and Father's Day are in 3 days, 5 hours, 14 minutes`, and on the day it says `Happy Juneteenth and Father's Day`. Update the README.

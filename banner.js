@@ -13,13 +13,13 @@
   var KEY = 'jao-eas-hidden';
   var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
                 'July', 'August', 'September', 'October', 'November', 'December'];
-  var HOST_CLASS = 'jao-banner-host fixed inset-x-0 bottom-0 z-30';
-  var BANNER_CLASS = 'jao-banner w-full bg-black border-t-red shadow-strip pointer-events-auto';
-  var ROW_CLASS = 'jao-banner-row flex items-center gap-strip max-w-strip mx-auto py-strip px-strip max-h-480:py-strip max-h-360:gap-strip max-h-360:py-strip max-h-360:px-strip max-w-240:gap-strip max-w-240:py-strip max-w-240:px-strip';
-  var VIEW_CLASS = 'jao-banner-view flex-1 min-w-0 overflow-hidden';
-  var TRACK_CLASS = 'jao-banner-track flex w-max animate-roll group-hover-pause motion-reduce:w-auto motion-reduce:animate-none';
-  var TEXT_CLASS = 'jao-banner-text flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip underline underline-offset-strip decoration-red focus-visible-outline-white-3 max-h-480:text-strip max-h-360:text-strip max-w-240:text-strip max-w-240:leading-strip max-w-240:tracking-strip motion-reduce:text';
-  var CLOSE_CLASS = 'jao-banner-close flex-none inline-flex items-center justify-center w-close h-close p-close border-close rounded-pill bg-clear text-white font-inherit text-close leading-close cursor-pointer hover-bg-close focus-visible-outline-white-2 max-h-360:w-close max-h-360:h-close max-h-360:text-close max-w-240:w-close max-w-240:h-close max-w-240:text-close';
+  var HOST_CLASS = 'fixed inset-x-0 bottom-0 z-30 print:display-none';
+  var BANNER_CLASS = 'w-full bg-black border-t-red shadow-strip pointer-events-auto';
+  var ROW_CLASS = 'flex items-center gap-strip max-w-strip mx-auto py-strip px-strip max-h-480:py-strip max-h-360:gap-strip max-h-360:py-strip max-h-360:px-strip max-w-240:gap-strip max-w-240:py-strip max-w-240:px-strip';
+  var VIEW_CLASS = 'flex-1 min-w-0 overflow-hidden';
+  var TRACK_CLASS = 'flex w-max animate-roll hover-pause motion-reduce:w-auto motion-reduce:animate-none';
+  var TEXT_CLASS = 'flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip underline underline-offset-strip decoration-red focus-visible-outline-white-3 max-h-480:text-strip max-h-360:text-strip max-w-240:text-strip max-w-240:leading-strip max-w-240:tracking-strip motion-reduce:text';
+  var CLOSE_CLASS = 'flex-none inline-flex items-center justify-center w-close h-close p-close border-close rounded-pill bg-clear text-white font-inherit text-close leading-close cursor-pointer hover-bg-close focus-visible-outline-white-2 max-h-360:w-close max-h-360:h-close max-h-360:text-close max-w-240:w-close max-w-240:h-close max-w-240:text-close';
   var URGENCY_CLASS = {
     far: '',
     month: 'border-t-amber',
@@ -27,7 +27,13 @@
     past: 'border-t-red-pink'
   };
   var CLOSE_URGENCY_CLASS = 'border-close-soft hover-bg-close-soft';
-  var COUNT_CLASS = 'jao-banner-count';
+  var COUNT_CLASS = 'flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip max-h-480:text-strip max-h-360:text-strip max-w-240:text-strip max-w-240:leading-strip max-w-240:tracking-strip';
+  var URGENCY_TEXT = {
+    far: 'text-white',
+    month: 'text-hex-f0a12a',
+    week: 'text-hex-ff8a6b',
+    past: 'text-hex-ff5a6a'
+  };
 
   // How long until a date, in days, hours and minutes.
   function countdownText(target, now, label) {
@@ -149,9 +155,9 @@
       if (localStorage.getItem(KEY) === '1') return;
     } catch (err) {}
 
-    if (document.querySelector('.jao-banner')) return;
+    if (document.querySelector('[data-banner-root]')) return;
 
-    var host = document.querySelector('[data-banner]') || document.querySelector('.dock');
+    var host = document.querySelector('[data-banner]');
     if (!host) {
       if (document.readyState === 'loading') {
         document.addEventListener('DOMContentLoaded', boot);
@@ -159,18 +165,20 @@
       }
       host = document.createElement('div');
       host.className = HOST_CLASS;
+      host.setAttribute('data-banner-host', '');
       document.body.appendChild(host);
     }
 
     var banner = document.createElement('div');
     banner.className = BANNER_CLASS;
     banner.setAttribute('role', 'note');
+    banner.setAttribute('data-banner-root', '');
     var notice = 'Android will become a locked-down platform on 1 January 2027';
     var past = 'Android became a locked-down platform on 1 January 2027';
     function anchor(extra, hidden) {
       var cls = TEXT_CLASS + (hidden ? ' motion-reduce:hide' : '');
       return '<a class="' + cls + '" href="https://keepandroidopen.org" target="_blank" rel="noopener noreferrer" ' +
-        'data-past="' + past + '"' + extra + '>' + notice + '</a>';
+        'data-banner-link data-past="' + past + '"' + extra + '>' + notice + '</a>';
     }
 
     // The countdown and the notice share one rolling line. Each copy of the
@@ -179,18 +187,19 @@
       '<div class="' + ROW_CLASS + '">' +
         '<div class="' + VIEW_CLASS + '">' +
           '<div class="' + TRACK_CLASS + '">' +
-            '<span class="' + COUNT_CLASS + '" hidden></span>' +
+            '<span class="' + COUNT_CLASS + '" data-banner-count hidden></span>' +
             anchor('', false) +
-            '<span class="' + COUNT_CLASS + '" aria-hidden="true" hidden></span>' +
+            '<span class="' + COUNT_CLASS + '" data-banner-count aria-hidden="true" hidden></span>' +
             anchor(' aria-hidden="true" tabindex="-1"', true) +
           '</div>' +
         '</div>' +
-        '<button type="button" class="' + CLOSE_CLASS + '" aria-label="Hide this note">&times;</button>' +
+        '<button type="button" class="' + CLOSE_CLASS + '" data-banner-close aria-label="Hide this note">&times;</button>' +
       '</div>';
 
-    var links = banner.querySelectorAll('.jao-banner-text');
+    var links = banner.querySelectorAll('[data-banner-link]');
     var link = links[0];
-    var close = banner.querySelector('.jao-banner-close');
+    var close = banner.querySelector('[data-banner-close]');
+    var counts = banner.querySelectorAll('[data-banner-count]');
 
     var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(link.textContent);
     var month = match ? MONTHS.indexOf(match[2]) : -1;
@@ -203,13 +212,14 @@
     banner.setAttribute('data-urgency', urgency);
     if (URGENCY_CLASS[urgency]) banner.className += ' ' + URGENCY_CLASS[urgency];
     if (urgency !== 'far') close.className += ' ' + CLOSE_URGENCY_CLASS;
+    for (var u = 0; u < links.length; u++) links[u].className += ' ' + URGENCY_TEXT[urgency];
+    for (var v = 0; v < counts.length; v++) counts[v].className += ' ' + URGENCY_TEXT[urgency];
     if (left <= 0) {
       for (var i = 0; i < links.length; i++) {
         links[i].textContent = links[i].getAttribute('data-past');
       }
     }
 
-    var counts = banner.querySelectorAll('.jao-banner-count');
     function tick() {
       var text = seasonText(new Date());
       for (var j = 0; j < counts.length; j++) {
