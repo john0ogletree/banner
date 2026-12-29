@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-29
 
+### 01:08 ET
+
+- Name both holidays when two share a day, like Juneteenth and Father's Day. The countdown reads `Juneteenth and Father's Day are in 3 days, 5 hours, 14 minutes`, and on the day it says `Happy Juneteenth and Father's Day`. Update the README.
+
 ### 01:05 ET
 
 - Count down to every holiday all year, not only Christmas and New Year. The banner always shows the next holiday: New Year's Day, Martin Luther King Jr. Day, Valentine's Day, Presidents' Day, St. Patrick's Day, Easter, Mother's Day, Memorial Day, Juneteenth, Father's Day, Independence Day, Labor Day, Halloween, Veterans Day, Thanksgiving, Christmas, and New Year's Eve. On the holiday itself it shows a greeting. Update the README.

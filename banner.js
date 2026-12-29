@@ -97,21 +97,48 @@
     return list;
   }
 
-  // Always the next holiday: the greeting on the day, else a countdown.
+  // "A", "A and B", or "A, B, and C".
+  function joinNames(names) {
+    if (names.length <= 1) return names.join('');
+    if (names.length === 2) return names[0] + ' and ' + names[1];
+    return names.slice(0, -1).join(', ') + ', and ' + names[names.length - 1];
+  }
+
+  // The greeting for the day. One holiday keeps its words. When several share
+  // the day and start with the same word, that word shows once.
+  function greetingText(items) {
+    var first = items[0].greet.split(' ')[0] + ' ';
+    var same = items.every(function (h) { return h.greet.indexOf(first) === 0; });
+    if (!same) return items.map(function (h) { return h.greet; }).join(' and ');
+    return first + joinNames(items.map(function (h) { return h.greet.slice(first.length); }));
+  }
+
+  // Always the next holiday: the greeting on the day, else a countdown. When
+  // two holidays fall on the same day, both are named.
   function seasonText(now) {
     var year = now.getFullYear();
-    var y, i, h;
+    var all = [];
+    var y, i;
     for (y = year; y <= year + 1; y++) {
       var list = holidays(y);
       for (i = 0; i < list.length; i++) {
-        h = list[i];
-        var when = new Date(y, h.month, h.day);
-        if (when.getFullYear() === now.getFullYear() && when.getMonth() === now.getMonth() && when.getDate() === now.getDate()) {
-          return h.greet;
-        }
-        if (when > now) {
-          return countdownText(when, now, h.name + ' is in ');
-        }
+        all.push({ when: new Date(y, list[i].month, list[i].day), name: list[i].name, greet: list[i].greet });
+      }
+    }
+    var groups = [];
+    for (i = 0; i < all.length; i++) {
+      var last = groups[groups.length - 1];
+      if (last && last.when.getTime() === all[i].when.getTime()) last.items.push(all[i]);
+      else groups.push({ when: all[i].when, items: [all[i]] });
+    }
+    for (i = 0; i < groups.length; i++) {
+      var group = groups[i];
+      if (group.when.getFullYear() === now.getFullYear() && group.when.getMonth() === now.getMonth() && group.when.getDate() === now.getDate()) {
+        return greetingText(group.items);
+      }
+      if (group.when > now) {
+        var names = group.items.map(function (h) { return h.name; });
+        return countdownText(group.when, now, joinNames(names) + (group.items.length > 1 ? ' are in ' : ' is in '));
       }
     }
     return '';

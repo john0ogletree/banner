@@ -45,6 +45,7 @@ It always counts down to the next holiday, such as `Christmas is in 4 days, 5 ho
 - The holidays are New Year's Day, Martin Luther King Jr. Day, Valentine's Day, Presidents' Day, St. Patrick's Day, Easter, Mother's Day, Memorial Day, Juneteenth, Father's Day, Independence Day, Labor Day, Halloween, Veterans Day, Thanksgiving, Christmas, and New Year's Eve.
 - Fixed dates use the date given. Martin Luther King Jr. Day is the third Monday in January. Presidents' Day is the third Monday in February. Easter is the western Easter Sunday. Mother's Day is the second Sunday in May. Memorial Day is the last Monday in May. Father's Day is the third Sunday in June. Labor Day is the first Monday in September. Thanksgiving is the fourth Thursday in November.
 - New Year's Day is `Happy New Year` on 1 January and New Year's Eve is `Happy New Year's Eve` on 31 December.
+- When two holidays share a day, both are named: `Juneteenth and Father's Day are in 3 days, 5 hours, 14 minutes`, and on the day it says `Happy Juneteenth and Father's Day`.
 
 With reduced motion the second copy of the line hides, and the words wrap to fit the width.
 
