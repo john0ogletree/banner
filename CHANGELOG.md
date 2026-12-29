@@ -2,6 +2,12 @@
 
 Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-29
+
+### 00:45 ET
+
+- Put the Christmas countdown on the same horizontal line as the deadline notice, in front of it inside the rolling track, in place of the second line above the strip. Hide the second countdown copy when motion is reduced. Update the README.
+
 ## 2026-12-22
 
 ### 01:12 ET

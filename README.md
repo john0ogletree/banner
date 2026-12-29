@@ -5,7 +5,8 @@ The notice strip at the bottom of [jao.life](https://jao.life).
 ## In plain words
 
 This is a small strip that rolls along the bottom of the page.
-It holds the Android deadline notice. From 1 December to 25 December, it also shows a countdown to Christmas above the notice.
+It holds the Android deadline notice. From 1 December to 25 December, it also shows a countdown to Christmas.
+Both sit on one horizontal line: the countdown first, then the notice.
 This repo is only for that strip.
 
 ## Words used here
@@ -38,6 +39,6 @@ The strip gets its look from the shared style sheet.
 It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
 The **×** hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
-The Christmas line sits above the notice in `.jao-banner-count`. It reads `Christmas is in 4 days, 5 hours, 14 minutes`, updates every 30 seconds, and says `Merry Christmas` on 25 December. It does not show outside 1 to 25 December.
+The Christmas countdown sits on the same line in front of the notice in `.jao-banner-count`, inside the rolling track. It reads `Christmas is in 4 days, 5 hours, 14 minutes`, updates every 30 seconds, and says `Merry Christmas` on 25 December. It does not show outside 1 to 25 December. With reduced motion the second copy of the line hides, and the words wrap to fit the width.
 
 The tab icon and home-screen icons are in the `media` repo at `media.jao.life/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.

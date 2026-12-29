@@ -1,8 +1,9 @@
-// The jao.life banner, in the EAS style: one notice line, a close button,
-// and a warmer shade as the date in the words comes. From 1 to 25 December a
-// countdown to Christmas sits above the notice. Its styles live in the shared
-// stylesheet at css.jao.life/kernel.css. A page loads that stylesheet and this
-// script; the strip adds itself to the bottom.
+// The jao.life banner, in the EAS style: one horizontal line, a close button,
+// and a warmer shade as the date in the words comes. The line rolls across the
+// strip. From 1 to 25 December a countdown to Christmas rolls at the start of
+// the same line. Its styles live in the shared stylesheet at
+// css.jao.life/kernel.css. A page loads that stylesheet and this script; the
+// strip adds itself to the bottom.
 (function () {
   'use strict';
 
@@ -77,12 +78,15 @@
         'data-past="' + past + '"' + extra + '>' + notice + '</a>';
     }
 
+    // The countdown and the notice share one rolling line. Each copy of the
+    // line holds the countdown then the notice, so the loop has no seam.
     banner.innerHTML =
-      '<div class="' + COUNT_CLASS + '" hidden></div>' +
       '<div class="' + ROW_CLASS + '">' +
         '<div class="' + VIEW_CLASS + '">' +
           '<div class="' + TRACK_CLASS + '">' +
+            '<span class="' + COUNT_CLASS + '" hidden></span>' +
             anchor('', false) +
+            '<span class="' + COUNT_CLASS + '" aria-hidden="true" hidden></span>' +
             anchor(' aria-hidden="true" tabindex="-1"', true) +
           '</div>' +
         '</div>' +
@@ -110,11 +114,13 @@
       }
     }
 
-    var count = banner.querySelector('.jao-banner-count');
+    var counts = banner.querySelectorAll('.jao-banner-count');
     function tick() {
       var text = christmasText(new Date());
-      count.textContent = text;
-      count.hidden = !text;
+      for (var j = 0; j < counts.length; j++) {
+        counts[j].textContent = text;
+        counts[j].hidden = !text;
+      }
     }
     tick();
     var timer = setInterval(tick, 30000);
