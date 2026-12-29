@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-29
 
+### 00:57 ET
+
+- Keep the strip dark in every urgency state and give the countdown and notice text the warmer colors instead: amber in the last 30 days, light red in the last week, and pink-red on the day and after it. Update the README.
+
 ### 00:48 ET
 
 - Add a countdown to New Year in the same spot on the banner line. From 26 to 31 December it reads `New Year is in 2 days, 5 hours, 14 minutes`, and on 1 January it says `Happy New Year`. Update the README.

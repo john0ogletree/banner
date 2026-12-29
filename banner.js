@@ -1,5 +1,5 @@
 // The jao.life banner, in the EAS style: one horizontal line, a close button,
-// and a warmer shade as the date in the words comes. The line rolls across the
+// and a warmer text color as the date in the words comes. The line rolls across the
 // strip. From 1 to 25 December a countdown to Christmas rolls at the start of
 // the same line. From 26 to 31 December the same spot counts down to New Year,
 // and on 1 January it says Happy New Year. Its styles live in the shared
@@ -23,9 +23,9 @@
   var CLOSE_CLASS = 'jao-banner-close flex-none inline-flex items-center justify-center w-close h-close p-close border-close rounded-pill bg-clear text-white font-inherit text-close leading-close cursor-pointer hover-bg-close focus-visible-outline-white-2 max-h-360:w-close max-h-360:h-close max-h-360:text-close max-w-240:w-close max-w-240:h-close max-w-240:text-close';
   var URGENCY_CLASS = {
     far: '',
-    month: 'bg-amber-deep border-t-amber',
-    week: 'bg-red-deep border-t-red-light',
-    past: 'bg-crimson-deep border-t-red-pink'
+    month: 'border-t-amber',
+    week: 'border-t-red-light',
+    past: 'border-t-red-pink'
   };
   var CLOSE_URGENCY_CLASS = 'border-close-soft hover-bg-close-soft';
   var COUNT_CLASS = 'jao-banner-count';

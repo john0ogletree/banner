@@ -35,7 +35,7 @@ Add the shared style sheet link and one script tag. The script does not hold up 
 <script src="https://banner.jao.life/banner.js" async></script>
 ```
 
-The strip gets its look from the shared style sheet.
+The strip gets its look from the shared style sheet. The strip stays dark. The countdown and notice text change color as the date in the notice comes: white while the date is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
 It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
 The **×** hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
