@@ -1,9 +1,10 @@
 // The jao.life banner, in the EAS style: one horizontal line, a close button,
 // and a warmer shade as the date in the words comes. The line rolls across the
 // strip. From 1 to 25 December a countdown to Christmas rolls at the start of
-// the same line. Its styles live in the shared stylesheet at
-// css.jao.life/kernel.css. A page loads that stylesheet and this script; the
-// strip adds itself to the bottom.
+// the same line. From 26 to 31 December the same spot counts down to New Year,
+// and on 1 January it says Happy New Year. Its styles live in the shared
+// stylesheet at css.jao.life/kernel.css. A page loads that stylesheet and this
+// script; the strip adds itself to the bottom.
 (function () {
   'use strict';
 
@@ -29,13 +30,8 @@
   var CLOSE_URGENCY_CLASS = 'border-close-soft hover-bg-close-soft';
   var COUNT_CLASS = 'jao-banner-count';
 
-  // December only, up to Christmas Day. Outside the season the strip is just
-  // the deadline notice.
-  function christmasText(now) {
-    if (now.getMonth() !== 11 || now.getDate() > 25) return '';
-    if (now.getDate() === 25) return 'Merry Christmas';
-
-    var target = new Date(now.getFullYear(), 11, 25);
+  // How long until a date, in days, hours and minutes.
+  function countdownText(target, now, label) {
     var minutes = Math.max(0, Math.floor((target - now) / 60000));
     var days = Math.floor(minutes / 1440);
     var hours = Math.floor((minutes % 1440) / 60);
@@ -46,7 +42,24 @@
     if (hours) parts.push(hours + (hours === 1 ? ' hour' : ' hours'));
     if (mins) parts.push(mins + (mins === 1 ? ' minute' : ' minutes'));
 
-    return 'Christmas is in ' + (parts.join(', ') || 'less than a minute');
+    return label + (parts.join(', ') || 'less than a minute');
+  }
+
+  // 1 to 25 December: countdown to Christmas, then Merry Christmas.
+  // 26 to 31 December: countdown to New Year. 1 January: Happy New Year.
+  // Outside that season the strip is just the deadline notice.
+  function seasonText(now) {
+    var month = now.getMonth();
+    var date = now.getDate();
+    if (month === 11 && date <= 25) {
+      if (date === 25) return 'Merry Christmas';
+      return countdownText(new Date(now.getFullYear(), 11, 25), now, 'Christmas is in ');
+    }
+    if (month === 11 && date >= 26) {
+      return countdownText(new Date(now.getFullYear() + 1, 0, 1), now, 'New Year is in ');
+    }
+    if (month === 0 && date === 1) return 'Happy New Year';
+    return '';
   }
 
   function boot() {
@@ -116,7 +129,7 @@
 
     var counts = banner.querySelectorAll('.jao-banner-count');
     function tick() {
-      var text = christmasText(new Date());
+      var text = seasonText(new Date());
       for (var j = 0; j < counts.length; j++) {
         counts[j].textContent = text;
         counts[j].hidden = !text;

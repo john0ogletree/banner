@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-29
 
+### 00:48 ET
+
+- Add a countdown to New Year in the same spot on the banner line. From 26 to 31 December it reads `New Year is in 2 days, 5 hours, 14 minutes`, and on 1 January it says `Happy New Year`. Update the README.
+
 ### 00:45 ET
 
 - Put the Christmas countdown on the same horizontal line as the deadline notice, in front of it inside the rolling track, in place of the second line above the strip. Hide the second countdown copy when motion is reduced. Update the README.
