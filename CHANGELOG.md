@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-29
 
+### 23:11 ET
+
+- Hide the second countdown copy when reduced motion is on.
+
 ### 18:00 ET
 
 - Stop using `.jao-banner*` class names. The banner now uses utility classes only and `data-banner-root`, `data-banner-link`, `data-banner-close`, `data-banner-count` and `data-banner` attribute hooks. The urgency text colours, countdown styling and hover pause come from utilities too.

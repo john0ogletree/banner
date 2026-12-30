@@ -189,7 +189,7 @@
           '<div class="' + TRACK_CLASS + '">' +
             '<span class="' + COUNT_CLASS + '" data-banner-count hidden></span>' +
             anchor('', false) +
-            '<span class="' + COUNT_CLASS + '" data-banner-count aria-hidden="true" hidden></span>' +
+            '<span class="' + COUNT_CLASS + ' motion-reduce:hide" data-banner-count aria-hidden="true" hidden></span>' +
             anchor(' aria-hidden="true" tabindex="-1"', true) +
           '</div>' +
         '</div>' +
