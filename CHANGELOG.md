@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-29
 
+### 23:19 ET
+
+- Let the countdown and announcement wrap onto separate lines when reduced motion is on and the screen is narrow, so the text stays readable.
+
 ### 23:11 ET
 
 - Hide the second countdown copy when reduced motion is on.

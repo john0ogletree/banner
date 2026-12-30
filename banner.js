@@ -17,7 +17,7 @@
   var BANNER_CLASS = 'w-full bg-black border-t-red shadow-strip pointer-events-auto';
   var ROW_CLASS = 'flex items-center gap-strip max-w-strip mx-auto py-strip px-strip max-h-480:py-strip max-h-360:gap-strip max-h-360:py-strip max-h-360:px-strip max-w-240:gap-strip max-w-240:py-strip max-w-240:px-strip';
   var VIEW_CLASS = 'flex-1 min-w-0 overflow-hidden';
-  var TRACK_CLASS = 'flex w-max animate-roll hover-pause motion-reduce:w-auto motion-reduce:animate-none';
+  var TRACK_CLASS = 'flex w-max animate-roll hover-pause motion-reduce:w-auto motion-reduce:animate-none motion-reduce:flex-wrap';
   var TEXT_CLASS = 'flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip underline underline-offset-strip decoration-red focus-visible-outline-white-3 max-h-480:text-strip max-h-360:text-strip max-w-240:text-strip max-w-240:leading-strip max-w-240:tracking-strip motion-reduce:text';
   var CLOSE_CLASS = 'flex-none inline-flex items-center justify-center w-close h-close p-close border-close rounded-pill bg-clear text-white font-inherit text-close leading-close cursor-pointer hover-bg-close focus-visible-outline-white-2 max-h-360:w-close max-h-360:h-close max-h-360:text-close max-w-240:w-close max-w-240:h-close max-w-240:text-close';
   var URGENCY_CLASS = {
@@ -27,7 +27,7 @@
     past: 'border-t-red-pink'
   };
   var CLOSE_URGENCY_CLASS = 'border-close-soft hover-bg-close-soft';
-  var COUNT_CLASS = 'flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip max-h-480:text-strip max-h-360:text-strip max-w-240:text-strip max-w-240:leading-strip max-w-240:tracking-strip';
+  var COUNT_CLASS = 'flex-none text-white text-strip font-bold tracking-strip leading-strip whitespace-nowrap mr-strip max-h-480:text-strip max-h-360:text-strip max-w-240:text-strip max-w-240:leading-strip max-w-240:tracking-strip motion-reduce:text-shrink';
   var URGENCY_TEXT = {
     far: 'text-white',
     month: 'text-hex-f0a12a',
