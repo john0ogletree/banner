@@ -1,8 +1,8 @@
-// The jao.life banner, in the EAS style: one horizontal line, a close button,
+// The john0ogletree.github.io banner, in the EAS style: one horizontal line, a close button,
 // and a warmer text color as the date in the words comes. The line rolls across the
 // strip. The holiday countdown rolls at the start of the same line: it always
 // counts down to the next holiday, or shows a greeting on the holiday itself.
-// Its styles live in the shared stylesheet at css.jao.life/kernel.css. A page
+// Its styles live in the shared stylesheet at john0ogletree.github.io/css/kernel.css. A page
 // loads that stylesheet and this script; the strip adds itself to the bottom.
 (function () {
   'use strict';
