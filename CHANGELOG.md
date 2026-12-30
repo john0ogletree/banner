@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-30
 
+### 12:18 ET
+
+- Replace utility classes in the banner script with semantic component classes and drive urgency colors from `data-urgency` in `kernel.css`.
+
 ### 09:03 ET
 
 - Restore the class names and markup used with the regular style sheet and drop the utility-only conversion names. Update the README.
