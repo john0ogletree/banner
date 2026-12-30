@@ -15,7 +15,7 @@ This repo is only for that strip.
 - **Tab icon:** the small picture in a browser tab. **Apple touch icon:** the picture on an iPhone or iPad home screen. **Home-screen icons:** the pictures on a phone's main screen.
 - **Style sheet:** a file that tells the page how to look.
 - **Service worker:** a small helper that saves copies of a page in the browser for offline use.
-- **Attribute (`data-*`):** a label in the page's text that tells the browser or script which element to use. For example, `data-banner` marks the place where the banner goes.
+- **Class name:** a label in the page's text that tells the browser which style to use. For example, `.dock` is a class name.
 - **Fixed holder:** a box that stays at the bottom of the screen.
 
 ## Files
@@ -36,10 +36,10 @@ Add the shared style sheet link and one script tag. The script does not hold up 
 ```
 
 The strip gets its look from the shared style sheet. The strip stays dark. The countdown and notice text change color as the date in the notice comes: white while the date is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
-It goes into the page's `data-banner` element when the page has one, so it sits under the tip card. Without one, it gets a fixed holder at the bottom.
+It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
 The **×** hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
-The holiday countdown sits on the same line in front of the notice in the `[data-banner-count]` spans, inside the rolling track. It updates every 30 seconds.
+The holiday countdown sits on the same line in front of the notice in `.jao-banner-count`, inside the rolling track. It updates every 30 seconds.
 It always counts down to the next holiday, such as `Christmas is in 4 days, 5 hours, 14 minutes`. On the holiday itself it shows a greeting, such as `Merry Christmas`, `Happy New Year`, or `Happy Thanksgiving`. When the day starts, the next holiday becomes the target.
 
 - The holidays are New Year's Day, Martin Luther King Jr. Day, Valentine's Day, Presidents' Day, St. Patrick's Day, Easter, Mother's Day, Memorial Day, Juneteenth, Father's Day, Independence Day, Labor Day, Halloween, Veterans Day, Thanksgiving, Christmas, and New Year's Eve.

@@ -2,6 +2,12 @@
 
 Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-30
+
+### 09:03 ET
+
+- Restore the class names and markup used with the regular style sheet and drop the utility-only conversion names. Update the README.
+
 ## 2026-12-29
 
 ### 23:19 ET
