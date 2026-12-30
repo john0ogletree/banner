@@ -1,6 +1,6 @@
-# banner.jao.life
+# john0ogletree.github.io/banner
 
-The notice strip at the bottom of [jao.life](https://jao.life).
+The notice strip at the bottom of [jao.life](https://john0ogletree.github.io/Link-in-bio).
 
 ## In plain words
 
@@ -24,15 +24,14 @@ This repo is only for that strip.
 - `manifest.webmanifest` — the web manifest. It lets a visitor add the page to a phone home screen and open it full screen.
 - `_includes/head-custom.html` — links the tab icon, Apple touch icon, and web manifest in the GitHub Pages page.
 - `404.html` — the shared not-found page.
-- `CNAME` — the file that holds the site's web address for GitHub Pages.
 
 ## How to add it to a page
 
 Add the shared style sheet link and one script tag. The script does not hold up the page.
 
 ```html
-<link rel="stylesheet" href="https://css.jao.life/kernel.css">
-<script src="https://banner.jao.life/banner.js" async></script>
+<link rel="stylesheet" href="https://john0ogletree.github.io/css/kernel.css">
+<script src="https://john0ogletree.github.io/banner/banner.js" async></script>
 ```
 
 The strip gets its look from the shared style sheet. The strip stays dark. The countdown and notice text change color as the date in the notice comes: white while the date is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
@@ -49,4 +48,4 @@ It always counts down to the next holiday, such as `Christmas is in 4 days, 5 ho
 
 With reduced motion the second copy of the line hides, and the words wrap to fit the width.
 
-The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
+The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.

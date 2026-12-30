@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-30
 
+### 13:51 ET
+
+- Move the banner to `https://john0ogletree.github.io/banner/`, remove the custom domain and CNAME file, and update the manifest and links.
+
 ### 12:47 ET
 
 - Load the banner tab icon and home-screen icons from `icon.jao.life` and update the README.
