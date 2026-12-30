@@ -49,4 +49,4 @@ It always counts down to the next holiday, such as `Christmas is in 4 days, 5 ho
 
 With reduced motion the second copy of the line hides, and the words wrap to fit the width.
 
-The tab icon and home-screen icons are in the `media` repo at `media.jao.life/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
+The tab icon and home-screen icons are in the `icon` repo at `icon.jao.life/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
