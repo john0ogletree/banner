@@ -1,7 +1,7 @@
 {
-  "name": "Banner — jao.life",
+  "name": "Banner — john0ogletree.github.io/banner",
   "short_name": "Banner",
-  "description": "The EAS strip for jao.life, served at banner.jao.life.",
+  "description": "The EAS strip for john0ogletree.github.io, served at john0ogletree.github.io/banner.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

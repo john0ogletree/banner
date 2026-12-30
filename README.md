@@ -1,6 +1,6 @@
 # john0ogletree.github.io/banner
 
-The notice strip at the bottom of [jao.life](https://john0ogletree.github.io/Link-in-bio).
+The notice strip at the bottom of [john0ogletree.github.io/Link-in-bio](https://john0ogletree.github.io/Link-in-bio).
 
 ## In plain words
 
@@ -36,7 +36,7 @@ Add the shared style sheet link and one script tag. The script does not hold up 
 
 The strip gets its look from the shared style sheet. The strip stays dark. The countdown and notice text change color as the date in the notice comes: white while the date is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
 It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
-The **×** hides the strip for the current view. On jao.life, the service worker clears that saved choice at the start of each visit, so the strip shows again.
+The **×** hides the strip for the current view. On john0ogletree.github.io/Link-in-bio, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
 The holiday countdown sits on the same line in front of the notice in `.jao-banner-count`, inside the rolling track. It updates every 30 seconds.
 It always counts down to the next holiday, such as `Christmas is in 4 days, 5 hours, 14 minutes`. On the holiday itself it shows a greeting, such as `Merry Christmas`, `Happy New Year`, or `Happy Thanksgiving`. When the day starts, the next holiday becomes the target.
