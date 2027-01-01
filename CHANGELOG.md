@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-31
 
+### 23:44 ET
+
+- Show the Android notice once after the full holiday list in each loop, instead of after every holiday, so it repeats much less. Update the README.
+
 ### 23:18 ET
 
 - Roll every upcoming holiday after each other in the strip, each followed by the Android notice, instead of only the next holiday. On the holiday itself the entry shows its greeting. With reduced motion the strip shows only the next holiday and the notice. Update the README.

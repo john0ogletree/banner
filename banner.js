@@ -1,7 +1,7 @@
 // The john0ogletree.github.io banner, in the EAS style: one horizontal line, a close button,
 // and a warmer text color as the date in the words comes. The line rolls across the
 // strip. It rolls every upcoming holiday after each other, each with its countdown
-// or its greeting on the day, followed by the notice.
+// or its greeting on the day, then shows the notice once before it starts again.
 // Its styles live in the shared stylesheet at john0ogletree.github.io/css/kernel.css. A page
 // loads that stylesheet and this script; the strip adds itself to the bottom.
 (function () {
@@ -170,18 +170,21 @@
         'data-past="' + past + '"' + extra + '>' + notice + '</a>';
     }
 
-    // One entry is a holiday countdown followed by the notice. Only the
-    // first entry is read out and focusable; the others are copies.
-    function entryHTML(group, hidden) {
-      var hide = hidden ? ' aria-hidden="true" tabindex="-1"' : '';
+    // One round lists every upcoming holiday, then the notice once. Only the
+    // first round is read out and focusable; the other rounds are copies.
+    function countHTML(hidden) {
       var hideCount = hidden ? ' aria-hidden="true"' : '';
-      return '<span class="' + COUNT_CLASS + '"' + hideCount + ' hidden></span>' +
-        anchor(hide, hidden);
+      return '<span class="' + COUNT_CLASS + '"' + hideCount + ' hidden></span>';
+    }
+    function roundHTML(hidden) {
+      var html = '';
+      for (var i = 0; i < entries.length; i++) html += countHTML(hidden);
+      return html + anchor(hidden ? ' aria-hidden="true" tabindex="-1"' : '', hidden);
     }
 
-    // The strip rolls every upcoming holiday after each other, each followed
-    // by the notice, and then starts again. Extra hidden copies fill the
-    // strip at any screen width, so the loop has no seam.
+    // The strip rolls every upcoming holiday after each other, then the notice,
+    // and then starts again. Extra hidden copies fill the strip at any screen
+    // width, so the loop has no seam.
     banner.innerHTML =
       '<div class="' + ROW_CLASS + '">' +
         '<div class="' + VIEW_CLASS + '">' +
@@ -229,17 +232,16 @@
       }
     }
 
-    // Build the entries again for the current width and day. One round of
-    // holidays is measured first, then enough copies follow to fill the strip.
+    // Build the round again for the current width and day. One round of
+    // holidays and the notice is measured first, then enough copies follow to
+    // fill the strip.
     function setCopies() {
       var now = new Date();
       var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       entries = upcomingGroups(now);
       if (reduced) entries = entries.slice(0, 1);
       dayKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
-      var first = '';
-      for (var i = 0; i < entries.length; i++) first += entryHTML(entries[i], i > 0);
-      track.innerHTML = first;
+      track.innerHTML = roundHTML(false);
       links = banner.querySelectorAll('.' + TEXT_CLASS);
       counts = banner.querySelectorAll('.' + COUNT_CLASS);
       applyNotice();
@@ -253,9 +255,7 @@
       var half = Math.max(1, Math.ceil(show / round));
       if (half > 6) half = 6;
       var extra = '';
-      for (var r = 0; r < half * 2 - 1; r++) {
-        for (var j = 0; j < entries.length; j++) extra += entryHTML(entries[j], true);
-      }
+      for (var r = 0; r < half * 2 - 1; r++) extra += roundHTML(true);
       if (extra) track.insertAdjacentHTML('beforeend', extra);
       links = banner.querySelectorAll('.' + TEXT_CLASS);
       counts = banner.querySelectorAll('.' + COUNT_CLASS);

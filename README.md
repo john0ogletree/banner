@@ -6,7 +6,7 @@ The notice strip at the bottom of [john0ogletree.github.io/Link-in-bio](https://
 
 This is a small strip that rolls along the bottom of the page.
 It holds the Android deadline notice. It also shows a countdown to every upcoming holiday, one after another.
-Each holiday sits on one horizontal line with the notice after it. On the holiday itself the countdown becomes a greeting.
+The holidays sit on one horizontal line, with the notice once after the last holiday. On the holiday itself the countdown becomes a greeting.
 The line repeats after itself enough times to fill the strip at any screen width, so every copy rolls after each other and the loop has no seam. The strip adds more copies when the window gets wider.
 This repo is only for that strip.
 
@@ -39,7 +39,7 @@ The strip gets its look from the shared style sheet. The strip stays dark. The c
 It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
 The **×** hides the strip for the current view. On john0ogletree.github.io/Link-in-bio, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
-The holiday countdown sits on the same line in front of the notice in `.jao-banner-count`, inside the rolling track. The strip rolls every upcoming holiday after each other, each followed by the notice, then starts again. The countdowns update every 30 seconds.
+The holiday countdown sits on the same line as the notice in `.jao-banner-count`, inside the rolling track. The strip rolls every upcoming holiday after each other, then shows the notice once, then starts again. The countdowns update every 30 seconds.
 It counts down to each holiday in turn, such as `Christmas is in 4 days, 5 hours, 14 minutes`. On the holiday itself it shows a greeting, such as `Merry Christmas`, `Happy New Year`, or `Happy Thanksgiving`. When the day starts, the list starts at the new next holiday.
 
 - The holidays are New Year's Day, Martin Luther King Jr. Day, Valentine's Day, Presidents' Day, St. Patrick's Day, Easter, Mother's Day, Memorial Day, Juneteenth, Father's Day, Independence Day, Labor Day, Halloween, Veterans Day, Thanksgiving, Christmas, and New Year's Eve.
