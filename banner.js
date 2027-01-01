@@ -1,7 +1,7 @@
 // The john0ogletree.github.io banner, in the EAS style: one horizontal line, a close button,
 // and a warmer text color as the date in the words comes. The line rolls across the
-// strip. The holiday countdown rolls at the start of the same line: it always
-// counts down to the next holiday, or shows a greeting on the holiday itself.
+// strip. It rolls every upcoming holiday after each other, each with its countdown
+// or its greeting on the day, followed by the notice.
 // Its styles live in the shared stylesheet at john0ogletree.github.io/css/kernel.css. A page
 // loads that stylesheet and this script; the strip adds itself to the bottom.
 (function () {
@@ -106,13 +106,13 @@
     return first + joinNames(items.map(function (h) { return h.greet.slice(first.length); }));
   }
 
-  // Always the next holiday: the greeting on the day, else a countdown. When
-  // two holidays fall on the same day, both are named.
-  function seasonText(now) {
+  // The upcoming holidays from today forward: one year of dates, in order.
+  // A day with two holidays is one group.
+  function upcomingGroups(now) {
     var year = now.getFullYear();
     var all = [];
     var y, i;
-    for (y = year; y <= year + 1; y++) {
+    for (y = year; y <= year + 2; y++) {
       var list = holidays(y);
       for (i = 0; i < list.length; i++) {
         all.push({ when: new Date(y, list[i].month, list[i].day), name: list[i].name, greet: list[i].greet });
@@ -124,17 +124,22 @@
       if (last && last.when.getTime() === all[i].when.getTime()) last.items.push(all[i]);
       else groups.push({ when: all[i].when, items: [all[i]] });
     }
-    for (i = 0; i < groups.length; i++) {
-      var group = groups[i];
-      if (group.when.getFullYear() === now.getFullYear() && group.when.getMonth() === now.getMonth() && group.when.getDate() === now.getDate()) {
-        return greetingText(group.items);
-      }
-      if (group.when > now) {
-        var names = group.items.map(function (h) { return h.name; });
-        return countdownText(group.when, now, joinNames(names) + (group.items.length > 1 ? ' are in ' : ' is in '));
-      }
+    var today = new Date(year, now.getMonth(), now.getDate());
+    var out = [];
+    for (i = 0; i < groups.length && out.length < 17; i++) {
+      if (groups[i].when >= today) out.push(groups[i]);
     }
-    return '';
+    return out;
+  }
+
+  // The words for one holiday group: the greeting on the day, else a
+  // countdown. When two holidays share a day, both are named.
+  function groupText(group, now) {
+    if (group.when.getFullYear() === now.getFullYear() && group.when.getMonth() === now.getMonth() && group.when.getDate() === now.getDate()) {
+      return greetingText(group.items);
+    }
+    var names = group.items.map(function (h) { return h.name; });
+    return countdownText(group.when, now, joinNames(names) + (group.items.length > 1 ? ' are in ' : ' is in '));
   }
 
   function boot() {
@@ -165,17 +170,18 @@
         'data-past="' + past + '"' + extra + '>' + notice + '</a>';
     }
 
-    function copyHTML(hidden) {
+    // One entry is a holiday countdown followed by the notice. Only the
+    // first entry is read out and focusable; the others are copies.
+    function entryHTML(group, hidden) {
       var hide = hidden ? ' aria-hidden="true" tabindex="-1"' : '';
       var hideCount = hidden ? ' aria-hidden="true"' : '';
       return '<span class="' + COUNT_CLASS + '"' + hideCount + ' hidden></span>' +
         anchor(hide, hidden);
     }
 
-    // The countdown and the notice share one rolling line. The first line is
-    // followed by as many hidden copies as the strip needs to stay full of
-    // words at any screen width, so every copy rolls after each other and the
-    // loop has no seam. Half the copies fill the strip, and half repeat them.
+    // The strip rolls every upcoming holiday after each other, each followed
+    // by the notice, and then starts again. Extra hidden copies fill the
+    // strip at any screen width, so the loop has no seam.
     banner.innerHTML =
       '<div class="' + ROW_CLASS + '">' +
         '<div class="' + VIEW_CLASS + '">' +
@@ -189,6 +195,8 @@
     var close = banner.querySelector('.' + CLOSE_CLASS);
     var links = [];
     var counts = [];
+    var entries = [];
+    var dayKey = '';
 
     var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(notice);
     var month = match ? MONTHS.indexOf(match[2]) : -1;
@@ -207,33 +215,55 @@
     }
 
     function tick() {
-      var text = seasonText(new Date());
+      var now = new Date();
+      var key = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+      if (entries.length && key !== dayKey) {
+        setCopies();
+        return;
+      }
       for (var j = 0; j < counts.length; j++) {
+        var group = entries[j % entries.length];
+        var text = group ? groupText(group, now) : '';
         counts[j].textContent = text;
         counts[j].hidden = !text;
       }
     }
 
-    // Build the line again for the current width. One copy is measured first,
-    // then enough copies are added so the track always fills the strip.
+    // Build the entries again for the current width and day. One round of
+    // holidays is measured first, then enough copies follow to fill the strip.
     function setCopies() {
-      track.innerHTML = copyHTML(false);
+      var now = new Date();
+      var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+      entries = upcomingGroups(now);
+      if (reduced) entries = entries.slice(0, 1);
+      dayKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
+      var first = '';
+      for (var i = 0; i < entries.length; i++) first += entryHTML(entries[i], i > 0);
+      track.innerHTML = first;
       links = banner.querySelectorAll('.' + TEXT_CLASS);
       counts = banner.querySelectorAll('.' + COUNT_CLASS);
       applyNotice();
       tick();
+      if (reduced) {
+        track.style.animationDuration = '';
+        return;
+      }
       var show = view.clientWidth || window.innerWidth || 320;
-      var one = track.scrollWidth || 1;
-      var half = Math.max(1, Math.ceil(show / one) + 1);
-      if (half > 16) half = 16;
+      var round = track.scrollWidth || 1;
+      var half = Math.max(1, Math.ceil(show / round));
+      if (half > 6) half = 6;
       var extra = '';
-      for (var n = 1; n < half * 2; n++) extra += copyHTML(true);
+      for (var r = 0; r < half * 2 - 1; r++) {
+        for (var j = 0; j < entries.length; j++) extra += entryHTML(entries[j], true);
+      }
       if (extra) track.insertAdjacentHTML('beforeend', extra);
-      track.style.animationDuration = (16 * half) + 's';
       links = banner.querySelectorAll('.' + TEXT_CLASS);
       counts = banner.querySelectorAll('.' + COUNT_CLASS);
       applyNotice();
       tick();
+      // Keep about the same roll speed as before: one short line in 16 s.
+      var halfWidth = track.scrollWidth / 2;
+      track.style.animationDuration = Math.max(16, Math.round(halfWidth / 41)) + 's';
     }
 
     var timer = null;

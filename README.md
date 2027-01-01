@@ -5,8 +5,8 @@ The notice strip at the bottom of [john0ogletree.github.io/Link-in-bio](https://
 ## In plain words
 
 This is a small strip that rolls along the bottom of the page.
-It holds the Android deadline notice. It also shows a countdown to the next holiday, or a greeting on the holiday itself.
-Both sit on one horizontal line: the countdown first, then the notice.
+It holds the Android deadline notice. It also shows a countdown to every upcoming holiday, one after another.
+Each holiday sits on one horizontal line with the notice after it. On the holiday itself the countdown becomes a greeting.
 The line repeats after itself enough times to fill the strip at any screen width, so every copy rolls after each other and the loop has no seam. The strip adds more copies when the window gets wider.
 This repo is only for that strip.
 
@@ -39,14 +39,14 @@ The strip gets its look from the shared style sheet. The strip stays dark. The c
 It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
 The **×** hides the strip for the current view. On john0ogletree.github.io/Link-in-bio, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
-The holiday countdown sits on the same line in front of the notice in `.jao-banner-count`, inside the rolling track. It updates every 30 seconds.
-It always counts down to the next holiday, such as `Christmas is in 4 days, 5 hours, 14 minutes`. On the holiday itself it shows a greeting, such as `Merry Christmas`, `Happy New Year`, or `Happy Thanksgiving`. When the day starts, the next holiday becomes the target.
+The holiday countdown sits on the same line in front of the notice in `.jao-banner-count`, inside the rolling track. The strip rolls every upcoming holiday after each other, each followed by the notice, then starts again. The countdowns update every 30 seconds.
+It counts down to each holiday in turn, such as `Christmas is in 4 days, 5 hours, 14 minutes`. On the holiday itself it shows a greeting, such as `Merry Christmas`, `Happy New Year`, or `Happy Thanksgiving`. When the day starts, the list starts at the new next holiday.
 
 - The holidays are New Year's Day, Martin Luther King Jr. Day, Valentine's Day, Presidents' Day, St. Patrick's Day, Easter, Mother's Day, Memorial Day, Juneteenth, Father's Day, Independence Day, Labor Day, Halloween, Veterans Day, Thanksgiving, Christmas, and New Year's Eve.
 - Fixed dates use the date given. Martin Luther King Jr. Day is the third Monday in January. Presidents' Day is the third Monday in February. Easter is the western Easter Sunday. Mother's Day is the second Sunday in May. Memorial Day is the last Monday in May. Father's Day is the third Sunday in June. Labor Day is the first Monday in September. Thanksgiving is the fourth Thursday in November.
 - New Year's Day is `Happy New Year` on 1 January and New Year's Eve is `Happy New Year's Eve` on 31 December.
 - When two holidays share a day, both are named: `Juneteenth and Father's Day are in 3 days, 5 hours, 14 minutes`, and on the day it says `Happy Juneteenth and Father's Day`.
 
-With reduced motion the extra copies of the line hide, so one copy shows, and the words wrap to fit the width.
+With reduced motion the strip does not roll. It shows only the next holiday and the notice, and the words wrap to fit the width.
 
 The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
