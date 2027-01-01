@@ -4,6 +4,10 @@ Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, G
 
 ## 2026-12-31
 
+### 23:49 ET
+
+- Make the Android notice count down to the deadline, such as `Android will become a locked-down platform in 5 days, 6 hours, 12 minutes`, instead of naming the date. After the deadline it reads `Android became a locked-down platform`. Update the README.
+
 ### 23:44 ET
 
 - Show the Android notice once after the full holiday list in each loop, instead of after every holiday, so it repeats much less. Update the README.

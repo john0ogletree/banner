@@ -11,8 +11,6 @@
   window.__jaoBanner = true;
 
   var KEY = 'jao-eas-hidden';
-  var MONTHS = ['January', 'February', 'March', 'April', 'May', 'June',
-                'July', 'August', 'September', 'October', 'November', 'December'];
   var HOST_CLASS = 'jao-banner-host';
   var BANNER_CLASS = 'jao-banner';
   var ROW_CLASS = 'jao-banner-row';
@@ -163,11 +161,12 @@
     var banner = document.createElement('div');
     banner.className = BANNER_CLASS;
     banner.setAttribute('role', 'note');
-    var notice = 'Android will become a locked-down platform on 1 January 2027';
-    var past = 'Android became a locked-down platform on 1 January 2027';
-    function anchor(extra, hidden) {
-      return '<a class="' + TEXT_CLASS + '" href="https://keepandroidopen.org" target="_blank" rel="noopener noreferrer" ' +
-        'data-past="' + past + '"' + extra + '>' + notice + '</a>';
+    var deadline = new Date(2027, 0, 1);
+    var notice = 'Android will become a locked-down platform in ';
+    var past = 'Android became a locked-down platform';
+    function anchor(extra) {
+      return '<a class="' + TEXT_CLASS + '" href="https://keepandroidopen.org" target="_blank" rel="noopener noreferrer"' +
+        extra + '>' + notice + '</a>';
     }
 
     // One round lists every upcoming holiday, then the notice once. Only the
@@ -179,7 +178,7 @@
     function roundHTML(hidden) {
       var html = '';
       for (var i = 0; i < entries.length; i++) html += countHTML(hidden);
-      return html + anchor(hidden ? ' aria-hidden="true" tabindex="-1"' : '', hidden);
+      return html + anchor(hidden ? ' aria-hidden="true" tabindex="-1"' : '');
     }
 
     // The strip rolls every upcoming holiday after each other, then the notice,
@@ -201,20 +200,15 @@
     var entries = [];
     var dayKey = '';
 
-    var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(notice);
-    var month = match ? MONTHS.indexOf(match[2]) : -1;
-    var left = 999;
-    if (month >= 0) {
-      var day = new Date(+match[3], month, +match[1]);
-      left = Math.ceil((day - new Date()) / 86400000);
-    }
-    var urgency = left <= 0 ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far';
-    banner.setAttribute('data-urgency', urgency);
-
+    // Count down to the Android deadline in the notice. Once the deadline
+    // passes, say that Android became a locked-down platform.
     function applyNotice() {
-      for (var i = 0; i < links.length; i++) {
-        links[i].textContent = left <= 0 ? links[i].getAttribute('data-past') : notice;
-      }
+      var now = new Date();
+      var left = Math.ceil((deadline - now) / 86400000);
+      var urgency = now >= deadline ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far';
+      banner.setAttribute('data-urgency', urgency);
+      var text = now >= deadline ? past : countdownText(deadline, now, notice);
+      for (var i = 0; i < links.length; i++) links[i].textContent = text;
     }
 
     function tick() {
@@ -224,6 +218,7 @@
         setCopies();
         return;
       }
+      applyNotice();
       for (var j = 0; j < counts.length; j++) {
         var group = entries[j % entries.length];
         var text = group ? groupText(group, now) : '';
