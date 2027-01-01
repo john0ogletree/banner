@@ -2,6 +2,12 @@
 
 Notable changes to banner.jao.life. Dates and times are Eastern Time (Augusta, Georgia), newest first.
 
+## 2026-12-31
+
+### 23:13 ET
+
+- Repeat the rolling line enough times to fill the strip at every screen width, so all copies roll after each other instead of only two copies. The strip adds more copies when the window gets wider, keeps the same roll speed, and hides the extra copies when motion is reduced. Update the README.
+
 ## 2026-12-30
 
 ### 15:00 ET

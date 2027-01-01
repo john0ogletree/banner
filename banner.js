@@ -165,26 +165,32 @@
         'data-past="' + past + '"' + extra + '>' + notice + '</a>';
     }
 
-    // The countdown and the notice share one rolling line. Each copy of the
-    // line holds the countdown then the notice, so the loop has no seam.
+    function copyHTML(hidden) {
+      var hide = hidden ? ' aria-hidden="true" tabindex="-1"' : '';
+      var hideCount = hidden ? ' aria-hidden="true"' : '';
+      return '<span class="' + COUNT_CLASS + '"' + hideCount + ' hidden></span>' +
+        anchor(hide, hidden);
+    }
+
+    // The countdown and the notice share one rolling line. The first line is
+    // followed by as many hidden copies as the strip needs to stay full of
+    // words at any screen width, so every copy rolls after each other and the
+    // loop has no seam. Half the copies fill the strip, and half repeat them.
     banner.innerHTML =
       '<div class="' + ROW_CLASS + '">' +
         '<div class="' + VIEW_CLASS + '">' +
-          '<div class="' + TRACK_CLASS + '">' +
-            '<span class="' + COUNT_CLASS + '" hidden></span>' +
-            anchor('', false) +
-            '<span class="' + COUNT_CLASS + '" aria-hidden="true" hidden></span>' +
-            anchor(' aria-hidden="true" tabindex="-1"', true) +
-          '</div>' +
+          '<div class="' + TRACK_CLASS + '"></div>' +
         '</div>' +
         '<button type="button" class="' + CLOSE_CLASS + '" aria-label="Hide this note">&times;</button>' +
       '</div>';
 
-    var links = banner.querySelectorAll('.jao-banner-text');
-    var link = links[0];
-    var close = banner.querySelector('.jao-banner-close');
+    var view = banner.querySelector('.' + VIEW_CLASS);
+    var track = banner.querySelector('.' + TRACK_CLASS);
+    var close = banner.querySelector('.' + CLOSE_CLASS);
+    var links = [];
+    var counts = [];
 
-    var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(link.textContent);
+    var match = /(\d{1,2})\s+([A-Z][a-z]+)\s+(\d{4})/.exec(notice);
     var month = match ? MONTHS.indexOf(match[2]) : -1;
     var left = 999;
     if (month >= 0) {
@@ -193,13 +199,13 @@
     }
     var urgency = left <= 0 ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far';
     banner.setAttribute('data-urgency', urgency);
-    if (left <= 0) {
+
+    function applyNotice() {
       for (var i = 0; i < links.length; i++) {
-        links[i].textContent = links[i].getAttribute('data-past');
+        links[i].textContent = left <= 0 ? links[i].getAttribute('data-past') : notice;
       }
     }
 
-    var counts = banner.querySelectorAll('.jao-banner-count');
     function tick() {
       var text = seasonText(new Date());
       for (var j = 0; j < counts.length; j++) {
@@ -207,17 +213,49 @@
         counts[j].hidden = !text;
       }
     }
-    tick();
-    var timer = setInterval(tick, 30000);
+
+    // Build the line again for the current width. One copy is measured first,
+    // then enough copies are added so the track always fills the strip.
+    function setCopies() {
+      track.innerHTML = copyHTML(false);
+      links = banner.querySelectorAll('.' + TEXT_CLASS);
+      counts = banner.querySelectorAll('.' + COUNT_CLASS);
+      applyNotice();
+      tick();
+      var show = view.clientWidth || window.innerWidth || 320;
+      var one = track.scrollWidth || 1;
+      var half = Math.max(1, Math.ceil(show / one) + 1);
+      if (half > 16) half = 16;
+      var extra = '';
+      for (var n = 1; n < half * 2; n++) extra += copyHTML(true);
+      if (extra) track.insertAdjacentHTML('beforeend', extra);
+      track.style.animationDuration = (16 * half) + 's';
+      links = banner.querySelectorAll('.' + TEXT_CLASS);
+      counts = banner.querySelectorAll('.' + COUNT_CLASS);
+      applyNotice();
+      tick();
+    }
+
+    var timer = null;
+    var resizeTimer = null;
+    function onResize() {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(setCopies, 150);
+    }
 
     close.addEventListener('click', function () {
       clearInterval(timer);
+      clearTimeout(resizeTimer);
+      window.removeEventListener('resize', onResize);
       banner.remove();
       try { localStorage.setItem(KEY, '1'); } catch (err) {}
       window.dispatchEvent(new Event('resize'));
     });
 
     host.appendChild(banner);
+    setCopies();
+    timer = setInterval(tick, 30000);
+    window.addEventListener('resize', onResize);
 
     // The page measures its dock after parsing. The banner arrives after
     // that, so ask it to measure again.

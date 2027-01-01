@@ -7,6 +7,7 @@ The notice strip at the bottom of [john0ogletree.github.io/Link-in-bio](https://
 This is a small strip that rolls along the bottom of the page.
 It holds the Android deadline notice. It also shows a countdown to the next holiday, or a greeting on the holiday itself.
 Both sit on one horizontal line: the countdown first, then the notice.
+The line repeats after itself enough times to fill the strip at any screen width, so every copy rolls after each other and the loop has no seam. The strip adds more copies when the window gets wider.
 This repo is only for that strip.
 
 ## Words used here
@@ -46,6 +47,6 @@ It always counts down to the next holiday, such as `Christmas is in 4 days, 5 ho
 - New Year's Day is `Happy New Year` on 1 January and New Year's Eve is `Happy New Year's Eve` on 31 December.
 - When two holidays share a day, both are named: `Juneteenth and Father's Day are in 3 days, 5 hours, 14 minutes`, and on the day it says `Happy Juneteenth and Father's Day`.
 
-With reduced motion the second copy of the line hides, and the words wrap to fit the width.
+With reduced motion the extra copies of the line hide, so one copy shows, and the words wrap to fit the width.
 
 The tab icon and home-screen icons are in the `icon` repo at `john0ogletree.github.io/icon/banner/`. The tab icon follows the light or dark setting of the device. The home-screen icons stay black on white.
