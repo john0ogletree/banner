@@ -162,8 +162,10 @@
     banner.className = BANNER_CLASS;
     banner.setAttribute('role', 'note');
     var deadline = new Date(2027, 0, 1);
+    var noticeEnd = new Date(2027, 1, 1);
     var notice = 'Android will become a locked-down platform in ';
     var past = 'Android became a locked-down platform';
+    var withNotice = true;
     function anchor(extra) {
       return '<a class="' + TEXT_CLASS + '" href="https://keepandroidopen.org" target="_blank" rel="noopener noreferrer"' +
         extra + '>' + notice + '</a>';
@@ -178,7 +180,7 @@
     function roundHTML(hidden) {
       var html = '';
       for (var i = 0; i < entries.length; i++) html += countHTML(hidden);
-      return html + anchor(hidden ? ' aria-hidden="true" tabindex="-1"' : '');
+      return html + (withNotice ? anchor(hidden ? ' aria-hidden="true" tabindex="-1"' : '') : '');
     }
 
     // The strip rolls every upcoming holiday after each other, then the notice,
@@ -201,9 +203,14 @@
     var dayKey = '';
 
     // Count down to the Android deadline in the notice. Once the deadline
-    // passes, say that Android became a locked-down platform.
-    function applyNotice() {
-      var now = new Date();
+    // passes, say that Android became a locked-down platform. After 31 January
+    // 2027 the notice stops and only the holidays remain.
+    function applyNotice(now) {
+      if (!now) now = new Date();
+      if (now >= noticeEnd) {
+        banner.removeAttribute('data-urgency');
+        return;
+      }
       var left = Math.ceil((deadline - now) / 86400000);
       var urgency = now >= deadline ? 'past' : left <= 7 ? 'week' : left <= 30 ? 'month' : 'far';
       banner.setAttribute('data-urgency', urgency);
@@ -218,7 +225,7 @@
         setCopies();
         return;
       }
-      applyNotice();
+      applyNotice(now);
       for (var j = 0; j < counts.length; j++) {
         var group = entries[j % entries.length];
         var text = group ? groupText(group, now) : '';
@@ -235,11 +242,12 @@
       var reduced = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
       entries = upcomingGroups(now);
       if (reduced) entries = entries.slice(0, 1);
+      withNotice = now < noticeEnd;
       dayKey = now.getFullYear() + '-' + now.getMonth() + '-' + now.getDate();
       track.innerHTML = roundHTML(false);
       links = banner.querySelectorAll('.' + TEXT_CLASS);
       counts = banner.querySelectorAll('.' + COUNT_CLASS);
-      applyNotice();
+      applyNotice(now);
       tick();
       if (reduced) {
         track.style.animationDuration = '';
@@ -254,7 +262,7 @@
       if (extra) track.insertAdjacentHTML('beforeend', extra);
       links = banner.querySelectorAll('.' + TEXT_CLASS);
       counts = banner.querySelectorAll('.' + COUNT_CLASS);
-      applyNotice();
+      applyNotice(now);
       tick();
       // Keep about the same roll speed as before: one short line in 16 s.
       var halfWidth = track.scrollWidth / 2;

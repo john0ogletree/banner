@@ -35,11 +35,12 @@ Add the shared style sheet link and one script tag. The script does not hold up 
 <script src="https://john0ogletree.github.io/banner/banner.js" async></script>
 ```
 
-The strip gets its look from the shared style sheet. The strip stays dark. The countdown and notice text change color as the Android deadline comes: white while the deadline is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it.
+The strip gets its look from the shared style sheet. The strip stays dark. The countdown and notice text change color as the Android deadline comes: white while the deadline is far, amber in the last 30 days, light red in the last week, and pink-red on the day and after it. When the notice stops, the holiday countdowns return to white.
 It goes into the page's `.dock` when the page has one, so it sits under the tip card. Without a dock, it gets a fixed holder at the bottom.
 The **×** hides the strip for the current view. On john0ogletree.github.io/Link-in-bio, the service worker clears that saved choice at the start of each visit, so the strip shows again.
 
 The notice counts down to the Android deadline, such as `Android will become a locked-down platform in 5 days, 6 hours, 12 minutes`. After the deadline it reads `Android became a locked-down platform`. It updates every 30 seconds.
+The notice shows through 31 January 2027. Starting 1 February 2027 it is removed, and the strip keeps rolling only the holiday countdowns.
 
 The holiday countdown sits on the same line as the notice in `.jao-banner-count`, inside the rolling track. The strip rolls every upcoming holiday after each other, then shows the notice once, then starts again. The countdowns update every 30 seconds.
 It counts down to each holiday in turn, such as `Christmas is in 4 days, 5 hours, 14 minutes`. On the holiday itself it shows a greeting, such as `Merry Christmas`, `Happy New Year`, or `Happy Thanksgiving`. When the day starts, the list starts at the new next holiday.
